@@ -4,7 +4,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export type Theme = "light" | "dark";
 export type ColorAccent = "orange" | "yellow" | "blue" | "red" | "purple" | "green" | "pink";
-export type Profile = "backend" | "data_analyst";
+export type Profile = "backend" | "data_engineer";
 
 interface AppContextInterface {
   theme: Theme;
@@ -32,7 +32,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const [showAsideContact, setShowAsideContact] = useState<boolean>(true);
 
   // --- LOGIKA PROFILU ZSYNCHRONIZOWANA Z URL ---
-  // Odczytujemy profil z URL (?profile=data_analyst) lub ustawiamy domyślny
+  // Odczytujemy profil z URL (?profile=data_engineer) lub ustawiamy domyślny
   const activeProfile = (searchParams.get("profile") as Profile) || "backend";
 
   const setActiveProfile = (profile: Profile) => {

@@ -17,8 +17,8 @@
           "p2": "Jestem web developerem z 4-letnim doświadczeniem w tworzeniu skalowalnych i elastycznych systemów. Specjalizuję się w projektowaniu modułowych rozwiązań oraz integracji procesów i usług zewnętrznych, zapewniając stabilność i wydajność aplikacji."
         }
       },
-      "data_analyst": {
-        "role": "Młodszy Analityk Danych",
+      "data_engineer": {
+        "role": "Młodszy Inżynier Danych",
         "header": {
           "p1": "Cześć, nazywam się",
           "p2": "Pasjonuję się wyciąganiem użytecznych wniosków z danych oraz wspieraniem decyzji opartych na danych, rozwijając się w obszarze analizy danych."

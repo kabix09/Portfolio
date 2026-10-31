@@ -2,7 +2,7 @@ import { Profile } from "@/context/AppContext";
 
 export const smallProjectsData = {
   backend: [],
-  data_analyst: [
+  data_engineer: [
     {
       id: "coffee_dashboard",
       title: "coffee_dashboard.title",
@@ -71,7 +71,7 @@ export const smallProjectsData = {
     {
       id: "lego_analysis",
       title: "lego_analysis.title",
-      category: ["Data Analysis"],
+      category: ["Data Engineering"],
       description: "lego_analysis.description",
       images: [],
       technologies: [
@@ -182,11 +182,11 @@ export const projectsData = {
       date: "2025" // 06-2025/09-2024 (4 mies)
     }
   ],
-  data_analyst: [
+  data_engineer: [
     {
       id: "symulator_rankingu_publikacji",
       title: "symulator_rankingu_publikacji.title",
-      category: ["Data Analysis"],
+      category: ["Data Engineering"],
       description: "symulator_rankingu_publikacji.description",
       images: [
       ],

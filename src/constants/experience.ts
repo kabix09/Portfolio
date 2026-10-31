@@ -71,7 +71,7 @@ export const experienceData = {
       to: "2023-02-28",
     },
   ],
-  data_analyst: [
+  data_engineer: [
     {
       name: "erste",
       employerName: "Erste Bank Polska",

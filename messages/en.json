@@ -17,11 +17,11 @@
           "p2": "I am a backend developer with 4 years of commercial experience in building scalable and flexible systems. I specialize in designing modular solutions and integrating external processes and services, ensuring application stability and performance."
         }
       },
-      "data_analyst": {
-        "role": "Junior Data Analyst",
+      "data_engineer": {
+        "role": "Junior Data Engineer",
         "header": {
           "p1": "Hello there, my name is",
-          "p2": "Passionate about extracting actionable insights from data and supporting data-driven decisions while developing skills in data analysis."
+          "p2": "Passionate about extracting actionable insights from data and supporting data-driven decisions while developing skills in data engineering."
         }
       },
       "links": {
@@ -165,7 +165,7 @@
         }
       },
       "erste": {
-        "position": "Data Analyst Intern - StażTECH",
+        "position": "Data Engineer Intern - StażTECH",
         "from": "Jul 2026",
         "to": "Present",
         "duties": {

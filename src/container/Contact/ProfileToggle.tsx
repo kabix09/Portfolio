@@ -11,7 +11,7 @@ export const ProfileToggle = () => {
 
   const tabs: { id: Profile; label: string }[] = [
     { id: "backend", label: "Backend Developer" },
-    { id: "data_analyst", label: "Data Analyst" },
+    { id: "data_engineer", label: "Data Engineer" },
   ];
 
   return (
