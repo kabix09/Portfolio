@@ -56,7 +56,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
     // 'xl' breakpoint w Tailwind CSS to 1280px, więc ustawiamy media query na min-width: 1280px
     const mediaQuery = window.matchMedia("(min-width: 1280px)");
 
-    const handleChange = (e) => {
+    const handleChange = (e: MediaQueryListEvent) => {
       setShowAsideContact(e.matches);
     };
 
