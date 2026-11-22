@@ -52,9 +52,10 @@ const links = useMemo((): NavLink[] => {
   };
 
   return (
-    <nav className="fixed left-[420px] top-1/2 -translate-y-1/2 z-[2] p-[25px_15px] block">
+    <nav className="fixed left-[calc(458px+12px)] top-1/2 -translate-y-1/2 z-[2] p-[30px_15px] block">
       {/* Tło paska */}
-      <div className="absolute inset-y-0 left-0 w-[52%] bg-primary rounded-l-[25px] -z-10" />
+      <div className="absolute inset-y-0 left-0 w-[100%] bg-primary rounded-[25px] -z-10"
+    />
 
       <ul className="list-none flex flex-col items-center gap-[30px]">
         {links.map((link) => {
@@ -66,11 +67,11 @@ const links = useMemo((): NavLink[] => {
               <button
                 onClick={() => handleScroll(link.label)}
                 className={`
-                  text-[2rem] transition-all duration-300 flex items-center justify-center
+                  transition-all duration-300 flex items-center justify-center
                   ${isActive ? "text-accent scale-125" : "text-gray-400 hover:text-accent"}
                 `}
               >
-                <Icon size={24} />
+                <Icon size={28} />
               </button>
               
               {/* Tooltip */}

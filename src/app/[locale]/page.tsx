@@ -36,10 +36,10 @@ export default function Home() {
       
       {/* Warunkowe wyświetlanie bocznego panelu kontaktu i pionowego menu */}
       {showAsideContact && (
-        <>
+        <div className="font-size-[1.8rem]">
           <VerticalNavbar />
           <Contact type="aside" />
-        </>
+        </div>
       )}
 
       <div className="
