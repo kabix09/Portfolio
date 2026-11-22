@@ -11,10 +11,10 @@
   "sections": {
     "home": {
       "backend": {
-        "role": "Backend Developer",
+        "role": "Fullstack Developer",
         "header": {
           "p1": "Hello there, my name is",
-          "p2": "I am a backend developer with 4 years of commercial experience in building scalable and flexible systems. I specialize in designing modular solutions and integrating external processes and services, ensuring application stability and performance."
+          "p2": "I am a Backend-first Fullstack Developer with 4 years of commercial experience in building scalable and flexible systems. I specialize in designing modular solutions and integrating external processes and services, ensuring application stability and performance."
         }
       },
       "data_engineer": {

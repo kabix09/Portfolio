@@ -11,10 +11,10 @@
   "sections": {
     "home": {
       "backend": {
-        "role": "Backend Developer",
+        "role": "Fullstack Developer",
         "header": {
           "p1": "Cześć, nazywam się",
-          "p2": "Jestem web developerem z 4-letnim doświadczeniem w tworzeniu skalowalnych i elastycznych systemów. Specjalizuję się w projektowaniu modułowych rozwiązań oraz integracji procesów i usług zewnętrznych, zapewniając stabilność i wydajność aplikacji."
+          "p2": "Jestem full-stack developerem z 4-letnim doświadczeniem w tworzeniu skalowalnych i elastycznych systemów. Specjalizuję się w projektowaniu modułowych rozwiązań oraz integracji procesów i usług zewnętrznych, zapewniając stabilność i wydajność aplikacji."
         }
       },
       "data_engineer": {

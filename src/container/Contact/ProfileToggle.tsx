@@ -10,7 +10,7 @@ export const ProfileToggle = () => {
   const { activeProfile, setActiveProfile } = context;
 
   const tabs: { id: Profile; label: string }[] = [
-    { id: "backend", label: "Backend Developer" },
+    { id: "backend", label: "Fullstack Developer" },
     { id: "data_engineer", label: "Data Engineer" },
   ];
 
