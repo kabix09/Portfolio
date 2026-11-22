@@ -51,6 +51,11 @@ export const Contact = ({ type }: ContactProps) => {
 
   const baseKey = `sections.home.${activeProfile}`;
 
+  const startYear = 2025;
+  const currentYear = new Date().getFullYear();
+  const yearRange =
+    currentYear > startYear ? `${startYear}–${currentYear}` : `${startYear}`;
+
   return (
     <motion.div
       id="contact"
@@ -141,7 +146,7 @@ export const Contact = ({ type }: ContactProps) => {
       </motion.div>
 
       <footer className="self-center text-[var(--font-third)] text-[1.4rem] opacity-70">
-        {t(`sections.contact.copyrights`)}
+        © {yearRange} {firstName} {surName}. {t(`sections.contact.copyrights`)}
       </footer>
     </motion.div>
   );
