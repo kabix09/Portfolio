@@ -10,6 +10,7 @@ interface JobItem {
   name: string;
   employerName: string;
   link?: string;
+  logoLink?: string;
   location?: string;
   employmentType?: string;
   from: string;
@@ -26,6 +27,7 @@ interface CompanyGroup {
   companyKey: string;
   employerName: string;
   link?: string;
+  logoLink?: string;
   location?: string;
   totalMonths: number;
   roles: JobItem[];
@@ -118,6 +120,7 @@ export const Experience = () => {
         map.set(key, {
           companyKey: key,
           employerName: job.employerName,
+          logoLink: job.logoLink,
           link: job.link,
           location: job.location,
           totalMonths: jobMonths,
@@ -129,12 +132,16 @@ export const Experience = () => {
         existing.totalMonths += jobMonths;
         existing.roles.push(job);
 
+        if (!existing.logoLink && job.logoLink) {
+          existing.logoLink = job.logoLink;
+        }
+
         if (!existing.location && job.location) {
           existing.location = job.location;
         }
       }
     }
-
+console.log(Array.from(map.values()));
     return Array.from(map.values());
   }, [jobs]);
 
@@ -188,9 +195,17 @@ export const Experience = () => {
               >
                 {/* Nagłówek */}
                 <div className="flex items-center gap-[1.8rem]">
-                  <div className="w-[5.6rem] h-[5.6rem] rounded-full bg-accent text-white flex items-center justify-center text-[2.2rem] font-bold shrink-0 select-none">
-                    {initial}
-                  </div>
+                  {company.logoLink ? (
+                    <img
+                      src={company.logoLink}
+                      alt={`${company.employerName} logo`}
+                      className="w-[5.6rem] h-[5.6rem] rounded-full object-contain bg-white/5 p-1.5 border border-white/10 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-[5.6rem] h-[5.6rem] rounded-full bg-accent text-white flex items-center justify-center text-[2.2rem] font-bold shrink-0 select-none">
+                      {initial}
+                    </div>
+                  )}
 
                   <div className="flex flex-col">
                     <div className="flex items-center gap-3">
