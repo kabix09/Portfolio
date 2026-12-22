@@ -228,6 +228,15 @@
           "react": "React"
         }
       },
+      "my_portfolio": {
+        "title": "My Portfolio",
+        "description": "Strona portfolio, prezentująca moje doświadczenie zawodowe, projekty oraz umiejętności. Strona została zaprojektowana z myślą o przejrzystości i łatwej nawigacji, umożliwiając odwiedzającym szybki dostęp do informacji o mojej karierze i osiągnięciach.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
+        }
+      },
       "pyrkon": {
         "title": "System Rejestracji RPG – Pyrkon",
         "description": "Kompleksowy system zapisów na sesje RPG dla największego konwentu fantastyki w Polsce. Umożliwia zarządzanie tysiącami uczestników, sesjami Mistrzów Gry oraz logistyką wydarzenia.",

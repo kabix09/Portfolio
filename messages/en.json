@@ -228,6 +228,15 @@
           "react": "React"
         }
       },
+      "my_portfolio": {
+        "title": "My Portfolio",
+        "description": "My personal portfolio website, showcasing my professional experience, projects, and skills. The site was designed with a focus on clarity and easy navigation, allowing visitors to quickly access information about my career and achievements.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
+        }
+      },
       "pyrkon": {
         "title": "RPG Registration System – Pyrkon",
         "description": "A robust registration system for RPG sessions at Poland's largest fantasy convention. Manages player sign-ups, Game Master sessions, and event logistics for thousands of attendees.",

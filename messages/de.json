@@ -228,6 +228,15 @@
           "react": "React"
         }
       },
+      "my_portfolio": {
+        "title": "Maine Portfolio",
+        "description": "Meine persönliche Portfolio-Website, die meine berufliche Erfahrung, Projekte und Fähigkeiten präsentiert. Die Seite wurde mit Fokus auf Klarheit und einfache Navigation gestaltet, sodass Besucher schnell Informationen über meine Karriere und Erfolge abrufen können.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
+        }
+      },
       "pyrkon": {
         "title": "RPG-Anmeldesystem – Pyrkon",
         "description": "Ein robustes Anmeldesystem für RPG-Runden auf Polens größter Fantasy-Convention. Es verwaltet Spieleranmeldungen, Spielleiter-Runden und die Veranstaltungslogistik für Tausende von Teilnehmenden.",

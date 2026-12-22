@@ -141,6 +141,20 @@ export const projectsData: ByProfile<Project> = {
       date: "2026" // 05-2026/now
     },
     {
+      id: "my_portfolio",
+      title: "my_portfolio.title",
+      category: ["Web App", "React"],
+      description: "my_portfolio.description",
+      images: ["/assets/projects/my_portfolio/1.png", "/assets/projects/my_portfolio/2.png", "/assets/projects/my_portfolio/3.png", "/assets/projects/my_portfolio/4.png"],
+      technologies: [
+        "my_portfolio.tech.react",
+        "my_portfolio.tech.typescript",
+        "my_portfolio.tech.tailwind"
+      ],
+      githubLink: "https://github.com/kabix09/portfolio",
+      date: "2025/2026" // 12-2025/12-2026
+    },
+    {
       id: "pyrkon",
       title: "pyrkon.title",
       category: ["Web App", "Laravel"],
