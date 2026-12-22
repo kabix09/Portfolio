@@ -1,6 +1,6 @@
-import { Profile } from "@/context/AppContext";
+import type { ByProfile, Project } from "@/types";
 
-export const smallProjectsData = {
+export const smallProjectsData: ByProfile<Project> = {
   backend: [],
   data_engineer: [
     {
@@ -104,7 +104,7 @@ export const smallProjectsData = {
   ],
 };
 
-export const projectsData = {
+export const projectsData: ByProfile<Project> = {
   backend: [
     {
       id: "code_for_poznan",
@@ -188,8 +188,8 @@ export const projectsData = {
       title: "symulator_rankingu_publikacji.title",
       category: ["Data Engineering"],
       description: "symulator_rankingu_publikacji.description",
-      images: [
-      ],
+      images: [],
+      fullWidth: true,
       technologies: [
         "symulator_rankingu_publikacji.tech.python", 
         "symulator_rankingu_publikacji.tech.pandas", 
@@ -202,37 +202,4 @@ export const projectsData = {
       date: "2024" // 12-2023/09-2024 (9 mies)
     }
   ]
-};
-
-// Unikalne kategorie do filtra
-export const getProjectCategories = (profile: Profile) => {
-  const PRIORITY = ["Laravel", "Vue"];
-
-  const profileProjects = projectsData[profile] || [];
-  const categories = profileProjects
-    .flatMap((p) => p.category)
-    .filter((c) => c !== "Web App");
-
-  const uniqueCategories = Array.from(new Set(categories));
-
-  const prioritized = PRIORITY.filter((c) => uniqueCategories.includes(c));
-  const theRest = uniqueCategories.filter((c) => !PRIORITY.includes(c));
-
-  return ["All", ...prioritized, ...theRest];
-};
-
-export const getSmallProjectCategories = (profile: Profile) => {
-  const profileProjects = smallProjectsData[profile] || [];
-  const categories = profileProjects.flatMap((p) => p.category);
-  return ["All", ...Array.from(new Set(categories))];
-};
-
-export const getProfileConfiguration = (profile: string) => {
-  const data = projectsData[profile as keyof typeof projectsData] || [];
-  const smallProjects = smallProjectsData[profile as keyof typeof smallProjectsData] || [];
-
-  return {
-    showProjects: data.length > 0,
-    showSmallProjects: smallProjects.length > 0
-  };
 };
