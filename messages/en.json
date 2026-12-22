@@ -1,9 +1,14 @@
 {
   "nav": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "sections": {
       "home": "Hello",
       "about": "About Me",
       "education": "Education",
+      "experience": "Experience",
+      "projects": "Projects",
+      "small_projects": "My Projects",
       "work": "Work",
       "contact": "Contact"
     }
