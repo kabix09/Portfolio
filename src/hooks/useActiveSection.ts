@@ -8,7 +8,7 @@ export function useActiveSection<Id extends string>(
   useEffect(() => {
     const observerOptions = {
       root: null,
-      // Margines -45% z góry i dołu sprawia, że sekcja "aktywuje się" 
+      // Margines -45% z góry i dołu sprawia, że sekcja "aktywuje się"
       // gdy jej środek mija środek ekranu
       rootMargin: options?.rootMargin || '-45% 0px -45% 0px',
       threshold: 0,

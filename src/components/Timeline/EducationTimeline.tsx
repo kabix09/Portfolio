@@ -24,7 +24,7 @@ export const EducationTimeline = ({ items }: EducationTimelineProps) => {
 
   return (
     <div ref={containerRef} className="relative w-full flex flex-col gap-[6rem] lg:gap-[8rem]">
-      
+
       <div className="absolute left-[2rem] lg:left-1/2 top-0 bottom-0 w-[2px] bg-primary-lighter lg:-translate-x-1/2" />
 
       <motion.div
@@ -33,10 +33,10 @@ export const EducationTimeline = ({ items }: EducationTimelineProps) => {
       />
 
       {items.map((item, index) => (
-        <TimelineCard 
-          key={item.school} 
-          item={item} 
-          index={index} 
+        <TimelineCard
+          key={item.school}
+          item={item}
+          index={index}
         />
       ))}
     </div>

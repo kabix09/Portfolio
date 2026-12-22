@@ -61,8 +61,8 @@ export const Contact = ({ type }: ContactProps) => {
       viewport={{ once: true }}
       className={`
         flex flex-col items-start justify-between gap-[30px] rounded-[50px] transition-all duration-300
-        ${type === "aside" 
-          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[458px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl" 
+        ${type === "aside"
+          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[458px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl"
           : "relative w-full p-[30px_0] mt-[30px] border-none"}
         min-h-[365px]
       `}
@@ -77,8 +77,8 @@ export const Contact = ({ type }: ContactProps) => {
           </motion.p>
         </motion.div>
       ) : (
-        <motion.a 
-          href="#contact" 
+        <motion.a
+          href="#contact"
           className="flex items-center px-[15px] py-[8px] border border-accent rounded-[50px] text-accent font-bold no-underline"
         >
           {t(`nav.sections.contact`)}

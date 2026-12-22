@@ -49,7 +49,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                     </span>
                   ))}
                 </div>
-                
+
                 <span className="text-accent text-[1.2rem] font-medium px-[1rem] py-[0.2rem]">
                   {date}
                 </span>
@@ -60,7 +60,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 {t(title)}
               </h3>
             </div>
-            
+
             <div className="flex gap-[1.2rem] pt-[0.5rem]">
               {githubLink && (
                 <a href={githubLink} target="_blank" rel="noreferrer" className="text-font-third hover:text-accent transition-colors">
