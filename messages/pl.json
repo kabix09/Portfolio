@@ -164,12 +164,20 @@
           "duty4": "Integracja i testowanie wydajności solverów matematycznych (CBC, GLPK, CPLEX)."
         }
       },
-      "erste": {
+      "erste-internship": {
         "position": "Staż analityk danych - StażTECH",
         "from": "Lip 2026",
-        "to": "Obecnie",
+        "to": "Gru 2026",
         "duties": {
           "duty1": "Staż matematyczno-statystyczny w Pionie Bankowości Biznesowej i Korporacyjnej - biuro Startegii Danych. Zespół Technologii Danych."
+        }
+      },
+      "erste-mid": {
+        "position": "Data Engineer",
+        "from": "Sty 2027",
+        "to": "Obecnie",
+        "duties": {
+          "duty1": "Full-stack focused middle data engeenier."
         }
       }
     },

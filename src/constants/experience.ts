@@ -77,18 +77,28 @@ export const experienceData = {
     },
   ],
   data_engineer: [
-    {
-      name: "erste",
+     {
+      name: "erste-mid",
       employerName: "Erste Bank Polska",
       link: "https://www.erste.pl/kariera",
-      logoLink: "https://media.licdn.com/dms/image/v2/D4D0BAQEkceIwMJM3nw/company-logo_200_200/B4DZ2.U31IHIAI-/0/1777014636509/erste_bank_polska_logo?e=1796860800&v=beta&t=COexCYTp3mtI5fiGBdyZlsg9m3wLbRPjxSt7rKqkAvM",
+      logoLink: "https://yt3.googleusercontent.com/ORhdff4QPrY5Kj8lgOFcnrLMKoJDHOs-xRXN8Khdqv229zuPazh0c19fQ2wwR4gl_MzOwCA6jTc=s900-c-k-c0x00ffffff-no-rj",
+      duties: 1,
+      techStack: { },
+      from: "2027-01-01",
+      to: "present",
+    },
+    {
+      name: "erste-internship",
+      employerName: "Erste Bank Polska",
+      link: "https://www.erste.pl/kariera",
+      logoLink: "https://yt3.googleusercontent.com/ORhdff4QPrY5Kj8lgOFcnrLMKoJDHOs-xRXN8Khdqv229zuPazh0c19fQ2wwR4gl_MzOwCA6jTc=s900-c-k-c0x00ffffff-no-rj",
       duties: 1,
       techStack: {
         column01: ["Python", "Power BI", "ETL"],
-        column02: ["PostgreSQL", "Teradata"]
+        column02: ["PostgreSQL", "Airflow"]
       },
       from: "2026-07-01",
-      to: "Present",
+      to: "2026-12-31",
     },
     {
       name: "europegaz",

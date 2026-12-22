@@ -17,8 +17,8 @@ interface JobItem {
   to: string;
   duties: number;
   techStack: {
-    column01: string[];
-    column02: string[];
+    column01?: string[];
+    column02?: string[];
     column03?: string[];
   };
 }
@@ -355,33 +355,35 @@ console.log(Array.from(map.values()));
                         )}
 
                         {/* Technologie */}
-                        <div className="mt-5">
-                          <p className="text-[1.4rem] font-bold uppercase tracking-widest text-font-main mb-4 opacity-70">
-                            {t("headers.usedTech")}
-                          </p>
-                          <div className="flex gap-[2rem] md:gap-[8rem]">
-                            {[
-                              role.techStack.column01,
-                              role.techStack.column02,
-                              role.techStack.column03 ?? [],
-                            ].map((column, colIdx) => (
-                              <ul key={colIdx} className="flex flex-col gap-3">
-                                {column.map((tech) => (
-                                  <li
-                                    key={tech}
-                                    className="flex items-center gap-3 text-[1.4rem] text-font-third"
-                                  >
-                                    <VscDebugBreakpointFunction
-                                      className="text-accent/50"
-                                      size={14}
-                                    />
-                                    {tech}
-                                  </li>
-                                ))}
-                              </ul>
-                            ))}
+                        { role.techStack?.column01  && (
+                          <div className="mt-5">
+                            <p className="text-[1.4rem] font-bold uppercase tracking-widest text-font-main mb-4 opacity-70">
+                              {t("headers.usedTech")}
+                            </p>
+                            <div className="flex gap-[2rem] md:gap-[8rem]">
+                              {[
+                                role.techStack.column01,
+                                role.techStack?.column02 ?? [],
+                                role.techStack?.column03 ?? [],
+                              ].map((column, colIdx) => (
+                                <ul key={colIdx} className="flex flex-col gap-3">
+                                  {column.map((tech) => (
+                                    <li
+                                      key={tech}
+                                      className="flex items-center gap-3 text-[1.4rem] text-font-third"
+                                    >
+                                      <VscDebugBreakpointFunction
+                                        className="text-accent/50"
+                                        size={14}
+                                      />
+                                      {tech}
+                                    </li>
+                                  ))}
+                                </ul>
+                              ))}
+                            </div>
                           </div>
-                        </div>
+                        )}
                       </div>
                     );
                   })}
