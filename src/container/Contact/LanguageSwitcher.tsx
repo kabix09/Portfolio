@@ -1,8 +1,11 @@
 "use client";
-import Image from "next/image";
+import { useState, type PointerEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/navigation";
 import { useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "@/navigation";
+import { routing, type Locale } from "@/routing";
+import { LanguageButton } from "./LanguageButton";
 
 export const LanguageSwitcher = () => {
   const locale = useLocale();
@@ -10,38 +13,73 @@ export const LanguageSwitcher = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const flagSrc = locale === "pl" 
-    ? "https://purecatamphetamine.github.io/country-flag-icons/3x2/GB.svg" 
-    : "https://purecatamphetamine.github.io/country-flag-icons/3x2/PL.svg";
+  // Myszka otwiera listę najechaniem, dotyk i klawiatura — kliknięciem
+  const [isHovered, setIsHovered] = useState(false);
+  const [isToggled, setIsToggled] = useState(false);
+  const isOpen = isHovered || isToggled;
 
-  const toggleLanguage = () => {
-    const nextLocale = locale === "pl" ? "en" : "pl";
-    
+  const otherLocales = routing.locales.filter((item) => item !== locale);
+
+  const close = () => {
+    setIsHovered(false);
+    setIsToggled(false);
+  };
+
+  const handlePointerEnter = (event: PointerEvent) => {
+    if (event.pointerType === "mouse") setIsHovered(true);
+  };
+
+  const handlePointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === "mouse") close();
+  };
+
+  const changeLanguage = (nextLocale: Locale) => {
+    close();
+
     const currentHash = window.location.hash;
-    
     const currentParams = searchParams.toString();
     const queryString = currentParams ? `?${currentParams}` : "";
 
-    router.replace(`${pathname}${queryString}${currentHash}`, { 
+    router.replace(`${pathname}${queryString}${currentHash}`, {
       locale: nextLocale,
-      scroll: false 
+      scroll: false,
     });
   };
 
   return (
-    <button
-      onClick={toggleLanguage}
-      className="group relative w-[50px] h-[50px] rounded-full border-2 border-accent overflow-hidden flex items-center justify-center transition-all duration-300 active:scale-90 shadow-md"
-      title={locale === "pl" ? "Switch to English" : "Zmień na polski"}
+    <div
+      className="relative"
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onKeyDown={(event) => event.key === "Escape" && close()}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsToggled(false);
+      }}
     >
-      <Image 
-        src={flagSrc} 
-        alt={locale === "pl" ? "English" : "Polski"}
-        fill
-        className="object-cover transition-transform duration-500 group-hover:scale-110"
-        sizes="50px"
+      <AnimatePresence>
+        {isOpen && (
+          // pb zamiast marginesu: kursor nie opuszcza listy w drodze do flag
+          <motion.ul
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.2 }}
+            className="absolute bottom-full left-0 z-10 flex flex-col gap-[10px] pb-[10px]"
+          >
+            {otherLocales.map((item) => (
+              <li key={item}>
+                <LanguageButton language={item} onClick={() => changeLanguage(item)} />
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+
+      <LanguageButton
+        language={locale}
+        aria-expanded={isOpen}
+        onClick={() => setIsToggled((prev) => !prev)}
       />
-      <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/5 transition-colors" />
-    </button>
+    </div>
   );
 };
