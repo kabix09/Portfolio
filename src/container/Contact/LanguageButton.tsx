@@ -4,7 +4,7 @@ import { languages } from "@/constants/languages";
 import type { Locale } from "@/routing";
 
 const SIZES = {
-  default: "w-[50px] h-[50px]",
+  default: "w-[45px] h-[45px]",
   small: "w-[35px] h-[35px]", // 70% domyślnego
 };
 
