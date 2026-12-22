@@ -19,7 +19,7 @@ export const organizations: readonly Organization[] = [
     name: "Project Management Institute",
     logo: "https://images.seeklogo.com/logo-png/43/1/pmi-logo-png_seeklogo-439670.png",
     link: "https://pmi.org.pl/",
-    years: "05.2026 — now",
+    years: "05.2026 — 09-2026",
     description: "Organizacja zrzeszająca specjalistów z zakresu zarządzania projektami"
   }
 ];
