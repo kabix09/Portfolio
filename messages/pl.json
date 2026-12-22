@@ -43,6 +43,10 @@
       "headers": {
         "education": "Wykształcenie"
       },
+      "labels": {
+        "showMore": "i ponad {count} umiejętności",
+        "showLess": "mniej"
+      },
       "uam": {
         "school": "Uniwersytet Adama Mickiewicza w Poznaniu",
         "degree": "Informatyka",
@@ -98,6 +102,14 @@
         "usedTech": "Technologie, z których korzystałem:"
       },
       "noExperienceYet": "Jeszcze nie mam doświadczenia zawodowego w tej roli.",
+      "labels": {
+        "total": "Łącznie",
+        "yearsOfExperience": "lat doświadczenia",
+        "showMore": "więcej",
+        "showLess": "mniej",
+        "years": "{count, plural, one {# rok} few {# lata} other {# lat}}",
+        "months": "{count} mies."
+      },
       "pmi": {
         "position": "Full Stack Developer",
         "from": "Czerwiec 2026",

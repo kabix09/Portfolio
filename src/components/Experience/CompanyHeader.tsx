@@ -1,4 +1,5 @@
-import { formatDuration } from "@/lib/experience";
+import { useTranslations } from "next-intl";
+import { toDuration } from "@/lib/experience";
 import type { CompanyGroup } from "@/types";
 
 interface CompanyHeaderProps {
@@ -6,8 +7,13 @@ interface CompanyHeaderProps {
 }
 
 export const CompanyHeader = ({ company }: CompanyHeaderProps) => {
+  const t = useTranslations("sections.experience");
   const initial = company.employerName.trim().charAt(0).toUpperCase() || "?";
-  const formattedDuration = formatDuration(company.totalMonths);
+  const { years, months } = toDuration(company.totalMonths);
+  const formattedDuration = [
+    years > 0 && t("labels.years", { count: years }),
+    months > 0 && t("labels.months", { count: months }),
+  ].filter(Boolean).join(" ");
 
   return (
     <div className="flex items-center gap-[1.8rem]">

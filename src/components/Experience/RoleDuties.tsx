@@ -1,4 +1,5 @@
 import { motion, AnimatePresence, Variants } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { getDutyKeys } from "@/lib/experience";
 import type { Job } from "@/types";
 import { DutyItems } from "./DutyItems";
@@ -26,6 +27,7 @@ interface RoleDutiesProps {
 }
 
 export const RoleDuties = ({ role, isExpanded, onToggle }: RoleDutiesProps) => {
+  const t = useTranslations("sections.experience");
   const dutyKeys = getDutyKeys(role);
   const previewKeys = dutyKeys.slice(0, PREVIEW_DUTIES_COUNT);
   const remainingKeys = dutyKeys.slice(PREVIEW_DUTIES_COUNT);
@@ -57,7 +59,7 @@ export const RoleDuties = ({ role, isExpanded, onToggle }: RoleDutiesProps) => {
           onClick={onToggle}
           className="text-[1.4rem] font-medium text-accent hover:underline mt-1 cursor-pointer"
         >
-          {isExpanded ? "less" : "more"}
+          {t(isExpanded ? "labels.showLess" : "labels.showMore")}
         </button>
       )}
     </div>

@@ -85,7 +85,7 @@ export const TimelineCard = ({ item, index }: TimelineCardProps) => {
                 onClick={() => setIsExpanded(true)}
                 className="text-[1.2rem] px-[1.2rem] py-[0.4rem] bg-transparent text-font-third rounded-full border border-white/20 hover:border-accent hover:text-accent transition-colors cursor-pointer"
               >
-                i ponad {hiddenToolsCount} umiejętności
+                {t("labels.showMore", { count: hiddenToolsCount })}
               </button>
             )}
 
@@ -95,7 +95,7 @@ export const TimelineCard = ({ item, index }: TimelineCardProps) => {
                 onClick={() => setIsExpanded(false)}
                 className="text-[1.2rem] px-[1.2rem] py-[0.4rem] bg-transparent text-font-third rounded-full border border-white/20 hover:border-accent hover:text-accent transition-colors cursor-pointer"
               >
-                mniej
+                {t("labels.showLess")}
               </button>
             )}
           </motion.div>

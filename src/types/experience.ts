@@ -3,7 +3,7 @@ import type { Messages } from "next-intl";
 type ExperienceMessages = Messages["sections"]["experience"];
 
 /** Stanowiska opisane w messages/*.json (sections.experience.<id>) */
-export type JobId = Exclude<keyof ExperienceMessages, "headers" | "noExperienceYet">;
+export type JobId = Exclude<keyof ExperienceMessages, "headers" | "labels" | "noExperienceYet">;
 
 export type IsoDate = `${number}-${number}-${number}`;
 

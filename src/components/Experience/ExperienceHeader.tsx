@@ -17,7 +17,7 @@ export const ExperienceHeader = ({ total: { years, months } }: ExperienceHeaderP
       <div className="w-[6rem] h-[4px] bg-accent mt-2 rounded-full" />
 
       <div className="mt-4 flex items-end justify-end gap-3 text-[1.5rem] text-neutral-400 mr-[2rem] md:mr-[100px]">
-        <span>Total</span>
+        <span>{t("labels.total")}</span>
 
         <span className="flex items-end gap-1">
           {years > 0 && (
@@ -39,7 +39,7 @@ export const ExperienceHeader = ({ total: { years, months } }: ExperienceHeaderP
           )}
         </span>
 
-        <span>years of experience</span>
+        <span>{t("labels.yearsOfExperience")}</span>
       </div>
     </div>
   );

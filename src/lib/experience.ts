@@ -9,7 +9,7 @@ const getJobMonths = ({ from, to }: Job, now: Date): number => {
   return Math.max(0, toMonthIndex(end) - toMonthIndex(new Date(from)) + 1);
 };
 
-const toDuration = (totalMonths: number): Duration => ({
+export const toDuration = (totalMonths: number): Duration => ({
   years: Math.floor(totalMonths / MONTHS_IN_YEAR),
   months: totalMonths % MONTHS_IN_YEAR,
 });
@@ -49,14 +49,6 @@ export const groupJobsByCompany = (
   }
 
   return [...groups.values()];
-};
-
-export const formatDuration = (totalMonths: number): string => {
-  const { years, months } = toDuration(totalMonths);
-  const parts: string[] = [];
-  if (years > 0) parts.push(`${years} ${years === 1 ? "rok" : years < 5 ? "lata" : "lat"}`);
-  if (months > 0) parts.push(`${months} mies.`);
-  return parts.join(" ");
 };
 
 /** Klucze tłumaczeń obowiązków: duty1..dutyN */
