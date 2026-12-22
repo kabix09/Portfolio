@@ -1,6 +1,6 @@
-import { Profile } from "@/context/AppContext";
+import type { ByProfile, Project } from "@/types";
 
-export const smallProjectsData = {
+export const smallProjectsData: ByProfile<Project> = {
   backend: [],
   data_engineer: [
     {
@@ -29,8 +29,8 @@ export const smallProjectsData = {
       description: "hotel_recommender_classic.description",
       images: [], //["/assets/projects/hotel_recommender_classic/1.jpg", "/assets/projects/hotel_recommender_classic/2.jpg"],
       technologies: [
-        "hotel_recommender_classic.tech.python", 
-        "hotel_recommender_classic.tech.pandas", 
+        "hotel_recommender_classic.tech.python",
+        "hotel_recommender_classic.tech.pandas",
         "hotel_recommender_classic.tech.numpy",
         "hotel_recommender_classic.tech.scikit"
       ],
@@ -44,8 +44,8 @@ export const smallProjectsData = {
       description: "hotel_recommender_nn.description",
       images: [], // ["/assets/projects/hotel_recommender_nn/1.jpg", "/assets/projects/hotel_recommender_nn/2.jpg"],
       technologies: [
-        "hotel_recommender_nn.tech.python", 
-        "hotel_recommender_nn.tech.pandas", 
+        "hotel_recommender_nn.tech.python",
+        "hotel_recommender_nn.tech.pandas",
         "hotel_recommender_nn.tech.numpy",
         "hotel_recommender_nn.tech.tensorflow"
       ],
@@ -59,8 +59,8 @@ export const smallProjectsData = {
       description: "story_beats.description",
       images: [],
       technologies: [
-        "story_beats.tech.python", 
-        "story_beats.tech.sklearn", 
+        "story_beats.tech.python",
+        "story_beats.tech.sklearn",
         "story_beats.tech.nltk",
         "story_beats.tech.pandas",
         "story_beats.tech.bs4"
@@ -104,7 +104,7 @@ export const smallProjectsData = {
   ],
 };
 
-export const projectsData = {
+export const projectsData: ByProfile<Project> = {
   backend: [
     {
       id: "code_for_poznan",
@@ -132,13 +132,27 @@ export const projectsData = {
       description: "pmi.description",
       images: ["/assets/projects/pmi/image.png"],
       technologies: [
-        "pmi.tech.php", 
+        "pmi.tech.php",
         "pmi.tech.laravel",
         "pmi.tech.api",
-        "pmi.tech.postgres", 
+        "pmi.tech.postgres",
         "pmi.tech.react"
       ],
       date: "2026" // 05-2026/now
+    },
+    {
+      id: "my_portfolio",
+      title: "my_portfolio.title",
+      category: ["Web App", "React"],
+      description: "my_portfolio.description",
+      images: ["/assets/projects/my_portfolio/1.png", "/assets/projects/my_portfolio/2.png", "/assets/projects/my_portfolio/3.png", "/assets/projects/my_portfolio/4.png"],
+      technologies: [
+        "my_portfolio.tech.react",
+        "my_portfolio.tech.typescript",
+        "my_portfolio.tech.tailwind"
+      ],
+      githubLink: "https://github.com/kabix09/portfolio",
+      date: "2025/2026" // 12-2025/12-2026
     },
     {
       id: "pyrkon",
@@ -147,8 +161,8 @@ export const projectsData = {
       description: "pyrkon.description",
       images: ["/assets/projects/pyrkon/1.jpg", "/assets/projects/pyrkon/2.jpg"],
       technologies: [
-        "pyrkon.tech.php", 
-        "pyrkon.tech.laravel", 
+        "pyrkon.tech.php",
+        "pyrkon.tech.laravel",
         "pyrkon.tech.postgres"
       ],
       date: "2025" // 03-2025/06-2025 (3 mies)
@@ -161,8 +175,8 @@ export const projectsData = {
       description: "wosp.description",
       images: ["/assets/projects/wosp/1.jpg"],
       technologies: [
-        "wosp.tech.php", 
-        "wosp.tech.laravel", 
+        "wosp.tech.php",
+        "wosp.tech.laravel",
         "wosp.tech.api"
       ],
       // ... linki
@@ -175,8 +189,8 @@ export const projectsData = {
       description: "skn.description",
       images: ["/assets/projects/skn/1.jpg", "/assets/projects/skn/2.jpg"],
       technologies: [
-        "skn.tech.csharp", 
-        "skn.tech.vue", 
+        "skn.tech.csharp",
+        "skn.tech.vue",
         "skn.tech.tailwind"
       ],
       date: "2025" // 06-2025/09-2024 (4 mies)
@@ -188,11 +202,11 @@ export const projectsData = {
       title: "symulator_rankingu_publikacji.title",
       category: ["Data Engineering"],
       description: "symulator_rankingu_publikacji.description",
-      images: [
-      ],
+      images: [],
+      fullWidth: true,
       technologies: [
-        "symulator_rankingu_publikacji.tech.python", 
-        "symulator_rankingu_publikacji.tech.pandas", 
+        "symulator_rankingu_publikacji.tech.python",
+        "symulator_rankingu_publikacji.tech.pandas",
         "symulator_rankingu_publikacji.tech.numpy",
         "symulator_rankingu_publikacji.tech.nlp",
         "symulator_rankingu_publikacji.tech.vectorDb",
@@ -202,37 +216,4 @@ export const projectsData = {
       date: "2024" // 12-2023/09-2024 (9 mies)
     }
   ]
-};
-
-// Unikalne kategorie do filtra
-export const getProjectCategories = (profile: Profile) => {
-  const PRIORITY = ["Laravel", "Vue"];
-
-  const profileProjects = projectsData[profile] || [];
-  const categories = profileProjects
-    .flatMap((p) => p.category)
-    .filter((c) => c !== "Web App");
-
-  const uniqueCategories = Array.from(new Set(categories));
-
-  const prioritized = PRIORITY.filter((c) => uniqueCategories.includes(c));
-  const theRest = uniqueCategories.filter((c) => !PRIORITY.includes(c));
-
-  return ["All", ...prioritized, ...theRest];
-};
-
-export const getSmallProjectCategories = (profile: Profile) => {
-  const profileProjects = smallProjectsData[profile] || [];
-  const categories = profileProjects.flatMap((p) => p.category);
-  return ["All", ...Array.from(new Set(categories))];
-};
-
-export const getProfileConfiguration = (profile: string) => {
-  const data = projectsData[profile as keyof typeof projectsData] || [];
-  const smallProjects = smallProjectsData[profile as keyof typeof smallProjectsData] || [];
-
-  return {
-    showProjects: data.length > 0,
-    showSmallProjects: smallProjects.length > 0
-  };
 };

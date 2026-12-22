@@ -1,9 +1,14 @@
 {
   "nav": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "sections": {
       "home": "Hello",
       "about": "About Me",
       "education": "Education",
+      "experience": "Experience",
+      "projects": "Projects",
+      "small_projects": "My Projects",
       "work": "Work",
       "contact": "Contact"
     }
@@ -42,6 +47,10 @@
     "education": {
       "headers": {
         "education": "Education"
+      },
+      "labels": {
+        "showMore": "and {count, plural, one {# more skill} other {# more skills}}",
+        "showLess": "less"
       },
       "uam": {
         "school": "Adam Mickiewicz University in Poznań",
@@ -98,6 +107,14 @@
         "usedTech": "Few technologies I’ve been working with:"
       },
       "noExperienceYet": "I don't have professional experience in this role yet.",
+      "labels": {
+        "total": "Total",
+        "yearsOfExperience": "years of experience",
+        "showMore": "more",
+        "showLess": "less",
+        "years": "{count, plural, one {# year} other {# years}}",
+        "months": "{count, plural, one {# month} other {# months}}"
+      },
       "pmi": {
         "position": "Full Stack Developer",
         "from": "June 2026",
@@ -167,7 +184,7 @@
       "erste-internship": {
         "position": "Data Engineer Intern - StażTECH",
         "from": "Jul 2026",
-        "to": "Dec 2025",
+        "to": "Dec 2026",
         "duties": {
           "duty1": "Mathematical and statistical internship in the Data Strategy division, Data Processing Technology Department."
         }
@@ -209,6 +226,15 @@
           "postgres": "PostgreSQL",
           "docker": "Docker",
           "react": "React"
+        }
+      },
+      "my_portfolio": {
+        "title": "My Portfolio",
+        "description": "My personal portfolio website, showcasing my professional experience, projects, and skills. The site was designed with a focus on clarity and easy navigation, allowing visitors to quickly access information about my career and achievements.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
         }
       },
       "pyrkon": {

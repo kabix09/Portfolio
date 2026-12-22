@@ -1,13 +1,14 @@
 "use client";
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { GraduationCap } from "lucide-react";
-import { TimelineCard, TimelineItemType } from "./TimelineCard";
+import type { EducationItem } from "@/types";
+import { TimelineCard } from "./TimelineCard";
 
-export const EducationTimeline = ({ items }: { items: TimelineItemType[] }) => {
-  const t = useTranslations("sections.education");
-  
+interface EducationTimelineProps {
+  items: readonly EducationItem[];
+}
+
+export const EducationTimeline = ({ items }: EducationTimelineProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -23,7 +24,7 @@ export const EducationTimeline = ({ items }: { items: TimelineItemType[] }) => {
 
   return (
     <div ref={containerRef} className="relative w-full flex flex-col gap-[6rem] lg:gap-[8rem]">
-      
+
       <div className="absolute left-[2rem] lg:left-1/2 top-0 bottom-0 w-[2px] bg-primary-lighter lg:-translate-x-1/2" />
 
       <motion.div
@@ -32,10 +33,10 @@ export const EducationTimeline = ({ items }: { items: TimelineItemType[] }) => {
       />
 
       {items.map((item, index) => (
-        <TimelineCard 
-          key={item.school} 
-          item={item} 
-          index={index} 
+        <TimelineCard
+          key={item.school}
+          item={item}
+          index={index}
         />
       ))}
     </div>

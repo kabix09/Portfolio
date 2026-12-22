@@ -1,82 +1,36 @@
 "use client";
-import React from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
 import { Github, ExternalLink } from "lucide-react";
+import type { Project } from "@/types";
+import { ProjectGallery } from "./ProjectGallery";
+import { TechnologyList } from "./TechnologyList";
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
-interface Props {
-  title: string;
-  category: string[];
-  description: string;
-  images: string[];
-  technologies: string[];
-  projectLink?: string;
-  githubLink?: string;
+interface ProjectCardProps {
+  project: Project;
   index: number;
-  date: string;
 }
 
-export const ProjectCard = ({ 
-  title, category, description, images, technologies, projectLink, githubLink, index, date
-}: Props) => {
+export const ProjectCard = ({ project, index }: ProjectCardProps) => {
+  const { title, category, description, images, technologies, projectLink, githubLink, date, fullWidth } = project;
   const t = useTranslations("sections.projects");
-  const hasImages = images && images.length > 0;
-
-  const TechnologiesList = ({ className = "" }: { className?: string }) => (
-    <div className={`flex flex-wrap gap-[0.8rem] ${className}`}>
-      {technologies.map((techKey) => (
-        <span 
-          key={techKey}
-          className="text-[1.1rem] px-[1rem] py-[0.3rem] bg-primary/40 text-font-main rounded-[0.6rem] border border-white/5 group-hover:border-accent/20 transition-colors"
-        >
-          {t(techKey)}
-        </span>
-      ))}
-    </div>
-  );
+  const hasImages = images.length > 0;
 
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      // KLUCZOWA ZMIANA: col-span-2 dla projektów ze zdjęciami, col-span-1 dla reszty
+      // KLUCZOWA ZMIANA: col-span-2 dla projektów ze zdjęciami lub fullWidth, col-span-1 dla reszty
       className={`group relative w-full flex flex-col ${
-        (hasImages || title === "symulator_rankingu_publikacji.title") ? "lg:flex-row lg:col-span-2" : "col-span-1"
-      } gap-[2.5rem] p-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-all duration-300`}
+        (hasImages || fullWidth) ? "lg:flex-row lg:col-span-2" : "col-span-1"
+      } gap-[2.5rem] p-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-colors duration-300`}
     >
       {hasImages && (
         <div className="w-full lg:w-[45%] flex-shrink-0 flex flex-col">
-          <Swiper
-            modules={[Navigation, Pagination]}
-            spaceBetween={20}
-            pagination={{ clickable: true }}
-            navigation={true}
-            className="rounded-[1.5rem] overflow-hidden shadow-lg aspect-video w-full"
-          >
-            {images.map((src, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="relative w-full h-full">
-                  <Image 
-                    src={src} 
-                    alt={`${t(title)} screenshot ${idx}`} 
-                    fill 
-                    className="object-cover"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <TechnologiesList className="mt-[1.5rem]" />
+          <ProjectGallery images={images} title={t(title)} />
+          <TechnologyList technologies={technologies} className="mt-[1.5rem]" />
         </div>
       )}
 
@@ -95,7 +49,7 @@ export const ProjectCard = ({
                     </span>
                   ))}
                 </div>
-                
+
                 <span className="text-accent text-[1.2rem] font-medium px-[1rem] py-[0.2rem]">
                   {date}
                 </span>
@@ -106,7 +60,7 @@ export const ProjectCard = ({
                 {t(title)}
               </h3>
             </div>
-            
+
             <div className="flex gap-[1.2rem] pt-[0.5rem]">
               {githubLink && (
                 <a href={githubLink} target="_blank" rel="noreferrer" className="text-font-third hover:text-accent transition-colors">
@@ -126,7 +80,7 @@ export const ProjectCard = ({
           </p>
         </div>
 
-        {!hasImages && <TechnologiesList />}
+        {!hasImages && <TechnologyList technologies={technologies} />}
       </div>
     </motion.div>
   );

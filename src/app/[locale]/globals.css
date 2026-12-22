@@ -47,6 +47,13 @@
     scroll-behavior: smooth;
   }
 
+  /* Na telefonie górny pasek nie zasłania nagłówka sekcji po przewinięciu */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-top: 6rem;
+    }
+  }
+
   body {
     @apply bg-primary text-[var(--font-primary)] transition-all duration-300;
     font-family: var(--font-sans);

@@ -1,13 +1,13 @@
 "use client";
-import { useEffect, useState, useMemo, memo, useContext } from "react";
+import { useEffect, useState, useMemo, memo } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
-import { AppContext } from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 
 export const AppBackground = memo(() => {
   const [init, setInit] = useState(false);
-  const context = useContext(AppContext);
+  const { selectedColor } = useAppContext();
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -33,7 +33,7 @@ export const AppBackground = memo(() => {
       size: { value: { min: 1, max: 5 } },
     },
     detectRetina: true,
-  }), [context?.selectedColor]); // Re-renderuj przy zmianie koloru
+  }), [selectedColor]); // Re-renderuj przy zmianie koloru
 
   if (!init) return null;
 

@@ -1,0 +1,365 @@
+{
+  "nav": {
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "sections": {
+      "home": "Hallo",
+      "about": "Über mich",
+      "education": "Ausbildung",
+      "experience": "Erfahrung",
+      "projects": "Projekte",
+      "small_projects": "Meine Projekte",
+      "work": "Arbeit",
+      "contact": "Kontakt"
+    }
+  },
+  "sections": {
+    "home": {
+      "backend": {
+        "role": "Fullstack-Entwickler",
+        "header": {
+          "p1": "Hallo, mein Name ist",
+          "p2": "Ich bin Fullstack-Entwickler mit Schwerpunkt Backend und 4 Jahren Berufserfahrung in der Entwicklung skalierbarer und flexibler Systeme. Ich bin spezialisiert auf den Entwurf modularer Lösungen sowie die Integration externer Prozesse und Dienste und sorge dabei für Stabilität und Leistungsfähigkeit der Anwendungen."
+        }
+      },
+      "data_engineer": {
+        "role": "Junior Data Engineer",
+        "header": {
+          "p1": "Hallo, mein Name ist",
+          "p2": "Mit Begeisterung gewinne ich aus Daten verwertbare Erkenntnisse, unterstütze datenbasierte Entscheidungen und baue dabei meine Kompetenzen im Data Engineering aus."
+        }
+      },
+      "links": {
+        "projects": "Projekte",
+        "skills": "Fähigkeiten"
+      }
+    },
+    "about": {
+      "headers": {
+        "about": "Über mich"
+      },
+      "description": {
+        "p1": "🏫 Das Studium ist für mich nicht nur eine Zeit des Lernens, sondern auch der persönlichen Weiterentwicklung in verschiedenen Organisationen und wissenschaftlichen Arbeitskreisen an meiner Universität.",
+        "p2": "🔍 Ich bin motiviert, mich ständig weiterzuentwickeln und neue Herausforderungen in der PHP-Programmierung anzunehmen. Ich verfüge über solide Erfahrung, möchte meinen Horizont aber stets erweitern und lerne neue Technologien und Lösungen kennen, um meine Fähigkeiten kontinuierlich auszubauen.",
+        "p3": "🌐 Zu meiner Praxis gehören die Entwicklung effektiver Weblösungen mit neuesten Technologien sowie die effiziente Verwaltung von Datenbanken, was zum Erfolg der Projekte beigetragen hat, an denen ich mitwirken durfte."
+      }
+    },
+    "education": {
+      "headers": {
+        "education": "Ausbildung"
+      },
+      "labels": {
+        "showMore": "und {count, plural, one {# weitere Fähigkeit} other {# weitere Fähigkeiten}}",
+        "showLess": "weniger"
+      },
+      "uam": {
+        "school": "Adam-Mickiewicz-Universität Poznań",
+        "degree": "Informatik",
+        "years": "2019 - 2023",
+        "description": "Bachelorstudium der Informatik mit den Schwerpunkten Programmierung, Algorithmen, Datenbanken, Entwicklung von Web- und Mobilanwendungen, Empfehlungssysteme und Entwurf von Data Warehouses.",
+        "tools": {
+          "Python": "Python",
+          "R": "R",
+          "SQL": "SQL",
+          "PowerBI": "Power BI",
+          "OLAP": "OLAP",
+          "RecommenderSystems": "Empfehlungssysteme",
+          "AlgorithmsAndDataStructures": "Algorithmen und Datenstrukturen",
+          "Statistics": "Statistik",
+          "MDX": "MDX"
+        }
+      },
+      "pp": {
+        "school": "Technische Universität Poznań",
+        "degree": "Informatik",
+        "years": "2023 - 2024",
+        "description": "Masterstudium mit den Schwerpunkten Datenexploration, Data Warehouses, ETL-Prozesse und Datenvisualisierung.",
+        "tools": {
+          "Python": "Python",
+          "R": "R",
+          "DataExploration": "Datenexploration",
+          "DataWarehouses": "Data Warehouses",
+          "ETL": "ETL",
+          "DataVisualization": "Datenvisualisierung"
+        }
+      },
+      "uep": {
+        "school": "Wirtschaftsuniversität Poznań",
+        "degree": "Wirtschaftsdatenanalyse",
+        "years": "2024 - 2026",
+        "description": "Masterstudium mit dem Schwerpunkt quantitative und qualitative Datenanalyse anhand verschiedener Fallstudien aus dem sozioökonomischen Leben.",
+        "tools": {
+          "Python": "Python",
+          "R": "R",
+          "SQL": "SQL",
+          "PowerBI": "Power BI",
+          "Statistics": "Statistik",
+          "DataVisualization": "Datenvisualisierung",
+          "CaseStudies": "Fallstudien",
+          "RegressionAnalysis": "Regressionsanalyse",
+          "DAX": "DAX"
+        }
+      }
+    },
+    "experience": {
+      "headers": {
+        "experience": "Bisherige Stationen",
+        "usedTech": "Einige Technologien, mit denen ich gearbeitet habe:"
+      },
+      "noExperienceYet": "In dieser Rolle habe ich noch keine Berufserfahrung.",
+      "labels": {
+        "total": "Gesamt",
+        "yearsOfExperience": "Jahre Berufserfahrung",
+        "showMore": "mehr",
+        "showLess": "weniger",
+        "years": "{count, plural, one {# Jahr} other {# Jahre}}",
+        "months": "{count, plural, one {# Monat} other {# Monate}}"
+      },
+      "pmi": {
+        "position": "Full-Stack-Entwickler",
+        "from": "Juni 2026",
+        "to": "Heute",
+        "duties": {
+          "duty1": "Entwicklung einer Content-Management-Plattform, die Autoren beim Erstellen von Artikeln und bei der Steuerung des Veröffentlichungsprozesses unterstützt.",
+          "duty2": "Erhebung der Geschäftsanforderungen, Entwurf des Systems zur Artikelversionierung und Definition des Content-Workflows, einschließlich Prüfung, Freigabe und Veröffentlichung."
+        }
+      },
+      "ideo": {
+        "position": "Mid Backend-Entwickler",
+        "from": "März 2026",
+        "to": "Juli 2026",
+        "duties": {
+          "duty1": "Arbeit mit der Shopify-Plattform – Entwicklung einer individuellen Erweiterung/Anwendung.",
+          "duty2": "Anbindung des E-Commerce-Systems an Logistikdienstleister (DHL).",
+          "duty3": "Arbeit mit einem internen CMS/ERP-System."
+        }
+      },
+      "x-one": {
+        "position": "Mid Backend-Entwickler",
+        "from": "Juni 2025",
+        "to": "Januar 2026",
+        "duties": {
+          "duty1": "Entwurf und Implementierung von Modulen für Administrationspanels von KI-Assistenten.",
+          "duty2": "Integration von Anwendungen mit Headless-Diensten.",
+          "duty3": "Integration mit den APIs von E-Commerce-Plattformen (IdoSell, Shoper).",
+          "duty4": "Entwicklung und Refactoring von Prozessen zur Datenerfassung aus externen Systemen.",
+          "duty5": "Umsetzung von Benutzeroberflächen mit der Template-Engine Twig."
+        }
+      },
+      "contelizer": {
+        "position": "PHP-Backend-Entwickler",
+        "from": "September 2023",
+        "to": "April 2025",
+        "duties": {
+          "duty1": "Entwicklung einer E-Commerce-Integrationsplattform zur Verwaltung von Produktangeboten, Verkäufen und Angebotssynchronisation für Händler, die Allegro und Baselinker nutzen.",
+          "duty2": "Implementierung neuer Funktionen in einer verteilten Monolith-Architektur und Weiterentwicklung bestehender Systemmodule gemäß den Geschäftsanforderungen.",
+          "duty3": "Integration mit externen APIs (Allegro, Baselinker).",
+          "duty4": "Refactoring von Legacy-Code sowie Verbesserung von Performance und Systemstabilität.",
+          "duty5": "Funktionstests, Behebung gemeldeter Fehler und Sicherstellung der Anwendungsstabilität.",
+          "duty6": "Aufbau und Pflege von CI/CD-Prozessen in GitLab CI, Automatisierung von Abläufen mit Bash-Skripten."
+        }
+      },
+      "cogitech": {
+        "position": "Junior Backend-Entwickler",
+        "from": "Mai 2022",
+        "to": "Februar 2023",
+        "duties": {
+          "duty1": "Entwurf und Entwicklung von CRM-Modulen für interne Abläufe und die Buchhaltung, einschließlich HRM-Modulen für Mitarbeiterabrechnungen, Rechnungsversand und Zahlungserinnerungen.",
+          "duty2": "Verwaltung und Optimierung von Datenbanken unter Sicherstellung von Datenintegrität und Performance.",
+          "duty3": "Funktionstests, Fehlerbehebung und Erstellung von Berichten.",
+          "duty4": "Mitarbeit am Projekt eines Mitarbeiter-Berichtssystems mit Vue 3 + TypeScript, einschließlich der Erstellung neuer Ansichten und analytischer SQL-Abfragen."
+        }
+      },
+      "europegaz": {
+        "position": "Kooperationsprojekt zwischen der Wirtschaftsuniversität Poznań und",
+        "from": "Sep. 2025",
+        "to": "Dez. 2025",
+        "duties": {
+          "duty1": "Entwicklung eines Modells zur Minimierung von Leerfahrten mithilfe linearer Programmierung.",
+          "duty2": "Aufbau einer Datenbank mit Städten und Entfernungen durch Anbindung einer externen API.",
+          "duty3": "Durchführung des ETL-Prozesses, einschließlich Bereinigung und Transformation von Transportdaten mit den Bibliotheken Pandas und NumPy.",
+          "duty4": "Integration und Performancetests mathematischer Solver (CBC, GLPK, CPLEX)."
+        }
+      },
+      "erste-internship": {
+        "position": "Praktikant Data Engineering - StażTECH",
+        "from": "Juli 2026",
+        "to": "Dez. 2026",
+        "duties": {
+          "duty1": "Mathematisch-statistisches Praktikum im Bereich Datenstrategie, Abteilung für Datenverarbeitungstechnologien."
+        }
+      },
+      "erste-mid": {
+        "position": "Data Engineer",
+        "from": "Jan. 2027",
+        "to": "Heute",
+        "duties": {
+          "duty1": "Mid Data Engineer mit Full-Stack-Ausrichtung."
+        }
+      }
+    },
+    "projects": {
+      "headers": {
+        "projects": "Projekte, an denen ich mitgewirkt habe"
+      },
+      "code_for_poznan": {
+        "title": "Präsentationswebsite – Code for Poznań",
+        "description": "Eine Website für eine gemeinnützige Initiative, entstanden im Rahmen eines Rebrandings. Das Projekt umfasste eine Fallstudie zur Festlegung von Zielen, Werten, KPIs und der visuellen Ausrichtung (Farbpalette, Anordnung der Inhalte und Struktur). Die fertige Website spiegelt die Werte und die Mission der Community wider.",
+        "tech": {
+          "vue": "Vue.js",
+          "tailwind": "Tailwind CSS"
+        }
+      },
+      "pmi": {
+        "title": "Artikelverwaltungssystem – PMI",
+        "description": "Eine Content-Management-Plattform, die Autoren beim Erstellen von Artikeln und bei der Steuerung des Veröffentlichungsprozesses unterstützt. Das System vereinfacht die Versionierung von Inhalten, die Prüfung und Freigabe von Artikeln sowie die Verfolgung des Veröffentlichungsfortschritts.",
+        "Responsibilities": [
+          "Erhebung und Analyse der Geschäftsanforderungen.",
+          "Entwurf des Systems zur Artikelversionierung mit Unterstützung für Revisionen und Änderungsverfolgung.",
+          "Entwurf und Definition des Artikel-Workflows, einschließlich Prüfung, Freigabe und Veröffentlichung.",
+          "Zusammenarbeit mit Stakeholdern, um die Plattform auf redaktionelle und verlegerische Anforderungen abzustimmen."
+        ],
+        "tech": {
+          "laravel": "Laravel",
+          "php": "PHP",
+          "api": "REST API",
+          "postgres": "PostgreSQL",
+          "docker": "Docker",
+          "react": "React"
+        }
+      },
+      "my_portfolio": {
+        "title": "Maine Portfolio",
+        "description": "Meine persönliche Portfolio-Website, die meine berufliche Erfahrung, Projekte und Fähigkeiten präsentiert. Die Seite wurde mit Fokus auf Klarheit und einfache Navigation gestaltet, sodass Besucher schnell Informationen über meine Karriere und Erfolge abrufen können.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
+        }
+      },
+      "pyrkon": {
+        "title": "RPG-Anmeldesystem – Pyrkon",
+        "description": "Ein robustes Anmeldesystem für RPG-Runden auf Polens größter Fantasy-Convention. Es verwaltet Spieleranmeldungen, Spielleiter-Runden und die Veranstaltungslogistik für Tausende von Teilnehmenden.",
+        "tech": {
+          "laravel": "Laravel",
+          "php": "PHP",
+          "postgres": "PostgreSQL",
+          "docker": "Docker"
+        }
+      },
+      "wosp": {
+        "title": "Spendenabrechnungssystem – WOŚP",
+        "description": "Ein Verwaltungssystem für den WOŚP-Stab an der Technischen Universität Poznań. Es vereinfacht die Ausgabe und Abrechnung der Spendendosen von Freiwilligen während des Wohltätigkeitsfinales.",
+        "tech": {
+          "laravel": "Laravel",
+          "php": "PHP",
+          "pest": "PestPHP",
+          "api": "REST API"
+        }
+      },
+      "skn": {
+        "title": "SKN-Verwaltungsplattform",
+        "description": "Ein umfassendes Verwaltungssystem für studentische Organisationen. Es vereinfacht die Veranstaltungslogistik, die Planung von Social-Media-Inhalten, die Mitgliederverwaltung und die automatisierte Anmeldung zu Veranstaltungen.",
+        "tech": {
+          "csharp": "C# / .NET",
+          "vue": "Vue.js",
+          "tailwind": "Tailwind CSS",
+          "api": "REST API"
+        }
+      },
+      "hotel_recommender_classic": {
+        "title": "Hotel-Empfehlungssystem (klassisch)",
+        "description": "Ein Empfehlungssystem auf Basis klassischer Algorithmen des maschinellen Lernens und kollaborativen Filterns. Es analysiert historische Nutzerdaten, um Hotelangebote auf individuelle Vorlieben abzustimmen. Im Mittelpunkt des Projekts stehen effiziente Datenverarbeitung und präzise Empfehlungen.",
+        "tech": {
+          "python": "Python",
+          "pandas": "Pandas",
+          "scikit": "Scikit-learn",
+          "numpy": "NumPy"
+        }
+      },
+      "hotel_recommender_nn": {
+        "title": "Hotel-Empfehlungssystem (neuronale Netze)",
+        "description": "Ein fortgeschrittenes Empfehlungsmodell, das tiefe neuronale Netze zur Analyse von Verhaltensmustern nutzt. Das Projekt setzt eine Deep-Learning-Architektur ein, um nichtlineare Zusammenhänge in den Nutzerpräferenzen zu erfassen. Die Lösung bietet ein hohes Maß an Personalisierung in Echtzeit.",
+        "tech": {
+          "python": "Python",
+          "tensorflow": "TensorFlow/Keras",
+          "pandas": "Pandas",
+          "numpy": "NumPy"
+        }
+      },
+      "story_beats": {
+        "title": "Story Beats (NLP-Analyse)",
+        "description": "Ein Textanalysesystem, das mithilfe von NLP Erzählstrukturen klassifiziert und untersucht. Das Projekt setzt eine vollständige Datenpipeline um: von Web-Scraping (BeautifulSoup) und Textbereinigung bis zur fortgeschrittenen TF-IDF-Merkmalsextraktion. Der Erzählrhythmus wird mit Scikit-learn-Modellen wie Random Forest und SVM klassifiziert.",
+        "tech": {
+          "python": "Python",
+          "sklearn": "Scikit-learn",
+          "nltk": "NLTK",
+          "pandas": "Pandas",
+          "bs4": "BeautifulSoup"
+        }
+      },
+      "lego_analysis": {
+        "title": "LEGO-Datenanalyse und -Prognose",
+        "description": "Ein umfangreicher, in R erstellter Analysebericht über die Entwicklung der LEGO-Sets in über 80 Jahren. Das Projekt umfasst Datenaufbereitung (Tidyr, Dplyr), interaktive Visualisierungen (Plotly, GGanimate) und Regressionsmodelle (Lasso, Ridge) zur Vorhersage der Produktionszeiträume von Teilen.",
+        "tech": {
+          "r": "Programmiersprache R",
+          "ggplot2": "GGplot2",
+          "dplyr": "Dplyr",
+          "caret": "Caret (ML)",
+          "plotly": "Plotly"
+        }
+      },
+      "msbi_frania": {
+        "title": "Business-Intelligence-System (MSBI)",
+        "description": "Ein BI-Projekt mit einer vollständigen Datenverarbeitungspipeline. Es umfasst den Aufbau eines Data Warehouse im Sternschema (SSIS), die Erstellung mehrdimensionaler OLAP-Cubes (SSAS) und die Umsetzung von Verkaufsberichten in SSRS und Power BI. Die Lösung zeigt die vollständige Integration des Microsoft-Business-Intelligence-Stacks.",
+        "tech": {
+          "ssis": "SSIS (ETL)",
+          "ssas": "SSAS (OLAP)",
+          "ssrs": "SSRS (Berichte)",
+          "powerbi": "Power BI",
+          "sqlserver": "SQL Server",
+          "mdx": "MDX"
+        }
+      },
+      "coffee_dashboard": {
+        "title": "Dashboard zur Analyse des Kaffeehandels",
+        "description": "Ein interaktives Power-BI-Dashboard zur Analyse von Import- und Exporttrends bei Kaffee auf Basis von ICO-Daten. Das Projekt umfasst Visualisierungen, DAX-Measures und Datensegmentierung und ermöglicht es, Veränderungen bei Import und Export nach geografischer Aufteilung und Verbraucherverhalten zu untersuchen.",
+        "tech": {
+          "powerbi": "Power BI",
+          "dax": "DAX",
+          "dataVisualization": "Datenvisualisierung"
+        }
+      },
+      "symulator_rankingu_publikacji": {
+        "title": "Masterarbeit – Simulator für das Ranking wissenschaftlicher Publikationen",
+        "description": "Ein im Rahmen einer Masterarbeit an der Technischen Universität Poznań entwickeltes Projekt: ein experimentelles System, das eine wissenschaftliche Suchmaschine simuliert, um den Einfluss von Ranking-Algorithmen auf die Sichtbarkeit von Publikationen zu analysieren.\n\nDas Projekt umfasste:\n• Logarithmische Datentransformation zur Verringerung des Einflusses von Extremwerten für eine genaue Analyse der Zitationsverteilungen.\n• Implementierung einer semantischen Suche (Vektordatenbank & NLP-Embeddings) zur Bewertung der Ähnlichkeit zwischen Suchanfragen und Dokumenten.\n• Optimierung der Laufzeit der Experimente.\n• Statistische Analyse (Potenzgesetz, Kolmogorow-Smirnow-Tests) und Vergleich der Simulationsergebnisse mit realen Daten (DBLP).",
+        "tech": {
+          "python": "Python",
+          "pandas": "Pandas",
+          "numpy": "NumPy",
+          "nlp": "NLP (Embeddings)",
+          "vectorDb": "Vektordatenbank",
+          "statystyka": "Statistische Analyse"
+        }
+      }
+    },
+    "small_projects": {
+      "headers": {
+        "small_projects": "Meine Projekte"
+      }
+    },
+    "organizations": {
+      "headers": {
+        "organizations": "Organisationen & Mitgliedschaften"
+      }
+    },
+    "contact": {
+      "location": "Standort",
+      "relocation": "Polen",
+      "resume": "Lebenslauf herunterladen",
+      "polish": "Polnisch",
+      "english": "Englisch",
+      "copyrights": "Alle Rechte vorbehalten"
+    }
+  }
+}

@@ -1,9 +1,14 @@
 {
   "nav": {
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
     "sections": {
       "home": "Witaj",
       "about": "O mnie",
       "education": "Edukacja",
+      "experience": "Doświadczenie",
+      "projects": "Projekty",
+      "small_projects": "Moje projekty",
       "work": "Portfolio",
       "contact": "Kontakt"
     }
@@ -42,6 +47,10 @@
     "education": {
       "headers": {
         "education": "Wykształcenie"
+      },
+      "labels": {
+        "showMore": "i ponad {count} umiejętności",
+        "showLess": "mniej"
       },
       "uam": {
         "school": "Uniwersytet Adama Mickiewicza w Poznaniu",
@@ -98,6 +107,14 @@
         "usedTech": "Technologie, z których korzystałem:"
       },
       "noExperienceYet": "Jeszcze nie mam doświadczenia zawodowego w tej roli.",
+      "labels": {
+        "total": "Łącznie",
+        "yearsOfExperience": "lat doświadczenia",
+        "showMore": "więcej",
+        "showLess": "mniej",
+        "years": "{count, plural, one {# rok} few {# lata} other {# lat}}",
+        "months": "{count} mies."
+      },
       "pmi": {
         "position": "Full Stack Developer",
         "from": "Czerwiec 2026",
@@ -209,6 +226,15 @@
           "postgres": "PostgreSQL",
           "docker": "Docker",
           "react": "React"
+        }
+      },
+      "my_portfolio": {
+        "title": "My Portfolio",
+        "description": "Strona portfolio, prezentująca moje doświadczenie zawodowe, projekty oraz umiejętności. Strona została zaprojektowana z myślą o przejrzystości i łatwej nawigacji, umożliwiając odwiedzającym szybki dostęp do informacji o mojej karierze i osiągnięciach.",
+        "tech": {
+          "react": "React",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS"
         }
       },
       "pyrkon": {

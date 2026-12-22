@@ -1,25 +1,34 @@
 "use client";
-import React, { createContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { parseProfile } from "@/lib/profile";
+import type { ColorAccent, Profile, SectionId, Theme } from "@/types";
 
-export type Theme = "light" | "dark";
-export type ColorAccent = "orange" | "yellow" | "blue" | "red" | "purple" | "green" | "pink";
-export type Profile = "backend" | "data_engineer";
+const COLOR_ACCENTS: readonly ColorAccent[] = ["orange", "yellow", "blue", "red", "purple", "green", "pink"];
 
-interface AppContextInterface {
+interface AppContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   selectedColor: ColorAccent;
   setSelectedColor: (color: ColorAccent) => void;
-  activeSection: string;
-  setActiveSection: (section: string) => void;
+  activeSection: SectionId;
+  setActiveSection: (section: SectionId) => void;
   showAsideContact: boolean;
   setShowAsideContact: (show: boolean) => void;
   activeProfile: Profile;
   setActiveProfile: (profile: Profile) => void;
 }
 
-export const AppContext = createContext<AppContextInterface | undefined>(undefined);
+const AppContext = createContext<AppContextValue | undefined>(undefined);
+
+/** Dostęp do stanu aplikacji; działa tylko wewnątrz AppContextProvider */
+export const useAppContext = (): AppContextValue => {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error("useAppContext must be used within AppContextProvider");
+  }
+  return context;
+};
 
 export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
@@ -28,12 +37,12 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 
   const [theme, setTheme] = useState<Theme>("dark");
   const [selectedColor, setSelectedColor] = useState<ColorAccent>("green");
-  const [activeSection, setActiveSection] = useState<string>("home");
-  const [showAsideContact, setShowAsideContact] = useState<boolean>(true);
+  const [activeSection, setActiveSection] = useState<SectionId>("home");
+  const [showAsideContact, setShowAsideContact] = useState(true);
 
   // --- LOGIKA PROFILU ZSYNCHRONIZOWANA Z URL ---
   // Odczytujemy profil z URL (?profile=data_engineer) lub ustawiamy domyślny
-  const activeProfile = (searchParams.get("profile") as Profile) || "backend";
+  const activeProfile = parseProfile(searchParams.get("profile"));
 
   const setActiveProfile = (profile: Profile) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -47,8 +56,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
     if (theme === "dark") body.classList.add("dark");
     else body.classList.remove("dark");
 
-    const colors: ColorAccent[] = ["orange", "yellow", "blue", "red", "purple", "green", "pink"];
-    colors.forEach(color => body.classList.remove(color));
+    body.classList.remove(...COLOR_ACCENTS);
     body.classList.add(selectedColor);
   }, [theme, selectedColor]);
 

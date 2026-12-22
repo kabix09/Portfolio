@@ -1,14 +1,16 @@
 "use client";
-import React, { useContext } from "react";
-import { RiFacebookFill, RiGithubFill, RiLinkedinFill } from "react-icons/ri";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Image from "next/image";
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from "next-intl";
+import { owner } from "@/constants/owner";
+import { useAppContext } from "@/context/AppContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ProfileToggle } from "./ProfileToggle";
-import { AppContext } from "@/context/AppContext";
+import { SocialLinks } from "./SocialLinks";
 
-const container = {
+const COPYRIGHT_START_YEAR = 2025;
+
+const container: Variants = {
   visible: {
     opacity: 1,
     y: 0,
@@ -17,12 +19,12 @@ const container = {
   hidden: { opacity: 0, y: -20 },
 };
 
-const child = {
+const child: Variants = {
   visible: { opacity: 1, y: 0 },
   hidden: { opacity: 0, y: 20 },
 };
 
-const buttonContainer = {
+const buttonContainer: Variants = {
   visible: {
     opacity: 1,
     transition: { staggerChildren: 0.15, delayChildren: 0.3 },
@@ -30,9 +32,16 @@ const buttonContainer = {
   hidden: { opacity: 0 },
 };
 
-const buttonChild = {
+const buttonChild: Variants = {
   visible: { opacity: 1, y: 0 },
   hidden: { opacity: 0, y: 10 },
+};
+
+const getCopyrightYears = () => {
+  const currentYear = new Date().getFullYear();
+  return currentYear > COPYRIGHT_START_YEAR
+    ? `${COPYRIGHT_START_YEAR}–${currentYear}`
+    : `${COPYRIGHT_START_YEAR}`;
 };
 
 interface ContactProps {
@@ -41,20 +50,8 @@ interface ContactProps {
 
 export const Contact = ({ type }: ContactProps) => {
   const t = useTranslations();
-  const context = useContext(AppContext);
-  const activeProfile = context?.activeProfile || "backend";
-
-  const locale = useLocale();
-  
-  const firstName = process.env.NEXT_PUBLIC_FIRSTNAME;
-  const surName = process.env.NEXT_PUBLIC_SURNAME;
-
-  const baseKey = `sections.home.${activeProfile}`;
-
-  const startYear = 2025;
-  const currentYear = new Date().getFullYear();
-  const yearRange =
-    currentYear > startYear ? `${startYear}–${currentYear}` : `${startYear}`;
+  const { activeProfile } = useAppContext();
+  const { firstName, surName } = owner;
 
   return (
     <motion.div
@@ -64,8 +61,8 @@ export const Contact = ({ type }: ContactProps) => {
       viewport={{ once: true }}
       className={`
         flex flex-col items-start justify-between gap-[30px] rounded-[50px] transition-all duration-300
-        ${type === "aside" 
-          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[458px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl" 
+        ${type === "aside"
+          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[458px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl"
           : "relative w-full p-[30px_0] mt-[30px] border-none"}
         min-h-[365px]
       `}
@@ -76,12 +73,12 @@ export const Contact = ({ type }: ContactProps) => {
             {firstName} {surName}
           </motion.h2>
           <motion.p variants={child} className="text-[1.8rem] text-accent font-medium">
-            {t(`${baseKey}.role`)}
+            {t(`sections.home.${activeProfile}.role`)}
           </motion.p>
         </motion.div>
       ) : (
-        <motion.a 
-          href="#contact" 
+        <motion.a
+          href="#contact"
           className="flex items-center px-[15px] py-[8px] border border-accent rounded-[50px] text-accent font-bold no-underline"
         >
           {t(`nav.sections.contact`)}
@@ -106,27 +103,7 @@ export const Contact = ({ type }: ContactProps) => {
         </motion.div>
 
         <motion.div variants={child} className="flex justify-center gap-[20px]">
-          {[
-            { icon: RiLinkedinFill, url: process.env.NEXT_PUBLIC_LINKEDIN_URL },
-            { icon: RiGithubFill, url: process.env.NEXT_PUBLIC_GITHUB_URL },
-            // { icon: RiFacebookFill, url: process.env.NEXT_PUBLIC_FACEBOOK_URL },
-          ].map((social, idx) => (
-            <a
-              key={idx}
-              href={social.url}
-              target="_blank"
-              rel="noreferrer"
-              className="
-                w-[50px] h-[50px] text-[var(--font-third)] text-[2.4rem] 
-                border border-[var(--font-third)] 
-                rounded-full 
-                flex items-center justify-center 
-                transition-all duration-300 
-                hover:border-accent hover:text-accent hover:scale-110"
-            >
-              <social.icon />
-            </a>
-          ))}
+          <SocialLinks />
         </motion.div>
       </motion.div>
 
@@ -146,7 +123,7 @@ export const Contact = ({ type }: ContactProps) => {
       </motion.div>
 
       <footer className="self-center text-[var(--font-third)] text-[1.4rem] opacity-70">
-        © {yearRange} {firstName} {surName}. {t(`sections.contact.copyrights`)}
+        © {getCopyrightYears()} {firstName} {surName}. {t(`sections.contact.copyrights`)}
       </footer>
     </motion.div>
   );
