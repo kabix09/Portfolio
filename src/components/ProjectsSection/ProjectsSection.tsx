@@ -26,26 +26,24 @@ export const ProjectsSection = ({ title, projects, profile }: ProjectsSectionPro
         onSelect={setActiveFilter}
       />
 
-      <motion.div
-        layout
-        className="w-full grid grid-cols-1 lg:grid-cols-2 gap-[2rem]"
-      >
-        <AnimatePresence mode="popLayout">
+      {/* Zmiana filtra wymienia całą siatkę: stara znika, a karty nowej wjeżdżają jak przy scrollu */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${profile}-${activeFilter}`}
+          exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          className="w-full grid grid-cols-1 lg:grid-cols-2 gap-[2rem]"
+        >
           {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={`${profile}-${project.id}`}
-              project={project}
-              index={index}
-            />
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
-        </AnimatePresence>
 
-        {filteredProjects.length === 0 && (
-          <motion.p className="col-span-full text-font-third text-[2rem] text-center py-[5rem]">
-            No projects found in this category.
-          </motion.p>
-        )}
-      </motion.div>
+          {filteredProjects.length === 0 && (
+            <p className="col-span-full text-font-third text-[2rem] text-center py-[5rem]">
+              No projects found in this category.
+            </p>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };

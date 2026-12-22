@@ -41,7 +41,7 @@ export const TimelineCard = ({ item, index }: TimelineCardProps) => {
       <div className="w-full lg:w-[45%] pl-[5rem] lg:pl-0">
         <motion.div 
           layout
-          className="relative group p-[3rem] pb-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-all duration-300 shadow-sm"
+          className="relative group p-[3rem] pb-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-colors duration-300 shadow-sm"
         >
           
           {/* Nagłówek i lata */}

@@ -18,7 +18,6 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -26,7 +25,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
       // KLUCZOWA ZMIANA: col-span-2 dla projektów ze zdjęciami lub fullWidth, col-span-1 dla reszty
       className={`group relative w-full flex flex-col ${
         (hasImages || fullWidth) ? "lg:flex-row lg:col-span-2" : "col-span-1"
-      } gap-[2.5rem] p-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-all duration-300`}
+      } gap-[2.5rem] p-[2.5rem] bg-primary-lighter border border-white/5 rounded-[2.5rem] hover:border-accent/30 transition-colors duration-300`}
     >
       {hasImages && (
         <div className="w-full lg:w-[45%] flex-shrink-0 flex flex-col">
