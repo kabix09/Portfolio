@@ -1,4 +1,6 @@
-export const educationData = [
+import type { EducationItem } from "@/types";
+
+export const educationData: readonly EducationItem[] = [
   {
     school: "uam.school",
     degree: "uam.degree",

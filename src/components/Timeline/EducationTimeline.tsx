@@ -1,13 +1,14 @@
 "use client";
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { GraduationCap } from "lucide-react";
-import { TimelineCard, TimelineItemType } from "./TimelineCard";
+import type { EducationItem } from "@/types";
+import { TimelineCard } from "./TimelineCard";
 
-export const EducationTimeline = ({ items }: { items: TimelineItemType[] }) => {
-  const t = useTranslations("sections.education");
-  
+interface EducationTimelineProps {
+  items: readonly EducationItem[];
+}
+
+export const EducationTimeline = ({ items }: EducationTimelineProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({

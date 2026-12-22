@@ -2,17 +2,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { EducationItem } from "@/types";
 
-export interface TimelineItemType {
-  school: string;
-  years: string;
-  degree: string;
-  description: string;
-  tools: string[];
-}
+const MAX_VISIBLE_TOOLS = 2;
 
 interface TimelineCardProps {
-  item: TimelineItemType;
+  item: EducationItem;
   index: number;
 }
 
@@ -21,8 +16,6 @@ export const TimelineCard = ({ item, index }: TimelineCardProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const isEven = index % 2 === 0;
-  
-  const MAX_VISIBLE_TOOLS = 2; 
   const visibleTools = isExpanded ? item.tools : item.tools.slice(0, MAX_VISIBLE_TOOLS);
   const hiddenToolsCount = item.tools.length - MAX_VISIBLE_TOOLS;
 
