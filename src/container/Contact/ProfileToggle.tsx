@@ -34,10 +34,10 @@ export const ProfileToggle = () => {
               <motion.div
                 layoutId="profile-pill-enhanced"
                 className="absolute inset-0 z-10 rounded-full bg-accent"
-                transition={{ 
-                  type: "spring", 
-                  stiffness: 300, 
-                  damping: 30 
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 30
                 }}
               />
             )}

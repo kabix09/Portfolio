@@ -29,8 +29,8 @@ export const smallProjectsData: ByProfile<Project> = {
       description: "hotel_recommender_classic.description",
       images: [], //["/assets/projects/hotel_recommender_classic/1.jpg", "/assets/projects/hotel_recommender_classic/2.jpg"],
       technologies: [
-        "hotel_recommender_classic.tech.python", 
-        "hotel_recommender_classic.tech.pandas", 
+        "hotel_recommender_classic.tech.python",
+        "hotel_recommender_classic.tech.pandas",
         "hotel_recommender_classic.tech.numpy",
         "hotel_recommender_classic.tech.scikit"
       ],
@@ -44,8 +44,8 @@ export const smallProjectsData: ByProfile<Project> = {
       description: "hotel_recommender_nn.description",
       images: [], // ["/assets/projects/hotel_recommender_nn/1.jpg", "/assets/projects/hotel_recommender_nn/2.jpg"],
       technologies: [
-        "hotel_recommender_nn.tech.python", 
-        "hotel_recommender_nn.tech.pandas", 
+        "hotel_recommender_nn.tech.python",
+        "hotel_recommender_nn.tech.pandas",
         "hotel_recommender_nn.tech.numpy",
         "hotel_recommender_nn.tech.tensorflow"
       ],
@@ -59,8 +59,8 @@ export const smallProjectsData: ByProfile<Project> = {
       description: "story_beats.description",
       images: [],
       technologies: [
-        "story_beats.tech.python", 
-        "story_beats.tech.sklearn", 
+        "story_beats.tech.python",
+        "story_beats.tech.sklearn",
         "story_beats.tech.nltk",
         "story_beats.tech.pandas",
         "story_beats.tech.bs4"
@@ -132,10 +132,10 @@ export const projectsData: ByProfile<Project> = {
       description: "pmi.description",
       images: ["/assets/projects/pmi/image.png"],
       technologies: [
-        "pmi.tech.php", 
+        "pmi.tech.php",
         "pmi.tech.laravel",
         "pmi.tech.api",
-        "pmi.tech.postgres", 
+        "pmi.tech.postgres",
         "pmi.tech.react"
       ],
       date: "2026" // 05-2026/now
@@ -147,8 +147,8 @@ export const projectsData: ByProfile<Project> = {
       description: "pyrkon.description",
       images: ["/assets/projects/pyrkon/1.jpg", "/assets/projects/pyrkon/2.jpg"],
       technologies: [
-        "pyrkon.tech.php", 
-        "pyrkon.tech.laravel", 
+        "pyrkon.tech.php",
+        "pyrkon.tech.laravel",
         "pyrkon.tech.postgres"
       ],
       date: "2025" // 03-2025/06-2025 (3 mies)
@@ -161,8 +161,8 @@ export const projectsData: ByProfile<Project> = {
       description: "wosp.description",
       images: ["/assets/projects/wosp/1.jpg"],
       technologies: [
-        "wosp.tech.php", 
-        "wosp.tech.laravel", 
+        "wosp.tech.php",
+        "wosp.tech.laravel",
         "wosp.tech.api"
       ],
       // ... linki
@@ -175,8 +175,8 @@ export const projectsData: ByProfile<Project> = {
       description: "skn.description",
       images: ["/assets/projects/skn/1.jpg", "/assets/projects/skn/2.jpg"],
       technologies: [
-        "skn.tech.csharp", 
-        "skn.tech.vue", 
+        "skn.tech.csharp",
+        "skn.tech.vue",
         "skn.tech.tailwind"
       ],
       date: "2025" // 06-2025/09-2024 (4 mies)
@@ -191,8 +191,8 @@ export const projectsData: ByProfile<Project> = {
       images: [],
       fullWidth: true,
       technologies: [
-        "symulator_rankingu_publikacji.tech.python", 
-        "symulator_rankingu_publikacji.tech.pandas", 
+        "symulator_rankingu_publikacji.tech.python",
+        "symulator_rankingu_publikacji.tech.pandas",
         "symulator_rankingu_publikacji.tech.numpy",
         "symulator_rankingu_publikacji.tech.nlp",
         "symulator_rankingu_publikacji.tech.vectorDb",
