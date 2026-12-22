@@ -1,9 +1,8 @@
-import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { organizations } from '@/constants/organizations';
 import { useTranslations } from "next-intl";
 
-const Organizations = () => {
+export const Organizations = () => {
   const t = useTranslations("sections.organizations");
   
   return (
@@ -64,5 +63,3 @@ const Organizations = () => {
     </section>
   );
 };
-
-export default Organizations;

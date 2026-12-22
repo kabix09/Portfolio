@@ -1,6 +1,5 @@
 "use client";
-import React, { useContext } from "react";
-import { AppContext } from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 
 import { AppBackground } from "@/components/AppBackground";
 import { VerticalNavbar } from "@/components/VerticalNavbar/VerticalNavbar";
@@ -13,18 +12,11 @@ import { Contact } from "@/container/Contact/Contact";
 import { Education } from "@/container/Education/Education";
 import { Projects } from "@/container/Projects/Projects";
 import { SmallProjects } from "@/container/Projects/SmallProjects";
-import Organizations from "@/components/Organizations/Organizations";
-import { getProfileConfiguration } from "@/constants/projects";
+import { Organizations } from "@/components/Organizations/Organizations";
+import { isSectionVisible } from "@/lib/profile";
 
 export default function Home() {
-  const context = useContext(AppContext);
-
-  // Safety check dla TypeScripta
-  if (!context) return null;
-
-  const { showAsideContact } = context;
-  const activeProfile = context.activeProfile || "backend";
-  const config = getProfileConfiguration(activeProfile);
+  const { showAsideContact, activeProfile } = useAppContext();
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden">
@@ -67,7 +59,7 @@ export default function Home() {
           <Experience />
         </section>
 
-        {config.showProjects && (
+        {isSectionVisible("projects", activeProfile) && (
           <section
             id="projects"
             className="min-h-screen flex items-center justify-center py-[2rem]"
@@ -76,7 +68,7 @@ export default function Home() {
           </section>
         )}
 
-        {config.showSmallProjects && (
+        {isSectionVisible("small_projects", activeProfile) && (
           <section
             id="small_projects"
             className="min-h-screen flex items-center justify-center py-[2rem]"

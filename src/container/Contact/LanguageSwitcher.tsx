@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/navigation";

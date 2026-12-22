@@ -1,71 +1,43 @@
 "use client";
-import React, { useContext, useMemo } from "react";
-import { AppContext } from "@/context/AppContext";
+import { useMemo } from "react";
+import { navLinks } from "@/constants/navigation";
+import { useAppContext } from "@/context/AppContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { NavLink } from "@/types";
-import { AiOutlineHome } from "react-icons/ai";
-import { RxPerson } from "react-icons/rx";
-import { 
-  IoBriefcaseOutline, 
-  IoSchoolOutline, 
-  IoCodeSlashOutline, 
-  IoGridOutline 
-} from "react-icons/io5";
-import { getProfileConfiguration } from "@/constants/projects";
+import { isSectionVisible } from "@/lib/profile";
+import type { SectionId } from "@/types";
 
 export const VerticalNavbar = () => {
-  const context = useContext(AppContext);
-  if (!context) return null;
+  const { activeSection, setActiveSection, activeProfile } = useAppContext();
 
-  const { activeSection, setActiveSection, activeProfile } = context;
-
-const links = useMemo((): NavLink[] => {
-  const config = getProfileConfiguration(activeProfile);
-  
-  const baseLinks: NavLink[] = [
-    { id: 0, label: "home", icon: AiOutlineHome },
-    { id: 1, label: "about", icon: RxPerson },
-    { id: 2, label: "education", icon: IoSchoolOutline },
-    { id: 3, label: "experience", icon: IoBriefcaseOutline },
-  ];
-
-  if (config.showProjects) {
-    baseLinks.push({ id: 4, label: "projects", icon: IoCodeSlashOutline });
-  }
-
-  if (config.showSmallProjects) {
-    baseLinks.push({ id: 5, label: "small_projects", icon: IoGridOutline });
-  }
-
-  return baseLinks;
-}, [activeProfile]);
+  const links = useMemo(
+    () => navLinks.filter(({ section }) => isSectionVisible(section, activeProfile)),
+    [activeProfile]
+  );
 
   // Extract only the section IDs for the scroll observer hook
-  const sectionIds = useMemo(() => links.map((l) => l.label), [links]);
+  const sectionIds = useMemo(() => links.map(({ section }) => section), [links]);
 
   // Run a hook that will "push" changes to the Context
-  useActiveSection(sectionIds, setActiveSection); 
+  useActiveSection(sectionIds, setActiveSection);
 
-  const handleScroll = (id: string) => {
-    setActiveSection(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const handleScroll = (section: SectionId) => {
+    setActiveSection(section);
+    document.getElementById(section)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <nav className="fixed left-[calc(458px+12px)] top-1/2 -translate-y-1/2 z-[2] p-[30px_15px] block">
       {/* Tło paska */}
-      <div className="absolute inset-y-0 left-0 w-[100%] bg-primary rounded-[25px] -z-10"
-    />
+      <div className="absolute inset-y-0 left-0 w-[100%] bg-primary rounded-[25px] -z-10" />
 
       <ul className="list-none flex flex-col items-center gap-[30px]">
-        {links.map((link) => {
-          const Icon = link.icon;
-          const isActive = activeSection === link.label;
+        {links.map(({ section, icon: Icon }) => {
+          const isActive = activeSection === section;
 
           return (
-            <li key={`${activeProfile}-${link.id}`} className="group relative">
+            <li key={`${activeProfile}-${section}`} className="group relative">
               <button
-                onClick={() => handleScroll(link.label)}
+                onClick={() => handleScroll(section)}
                 className={`
                   transition-all duration-300 flex items-center justify-center
                   ${isActive ? "text-accent scale-125" : "text-gray-400 hover:text-accent"}
@@ -73,14 +45,6 @@ const links = useMemo((): NavLink[] => {
               >
                 <Icon size={28} />
               </button>
-              
-              {/* Tooltip */}
-              {/* <div className={`
-                absolute left-full ml-4 px-2 py-2 bg-accent text-white text-xs rounded 
-                opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 uppercase
-              `}>
-                {link.label}
-              </div> */}
             </li>
           );
         })}

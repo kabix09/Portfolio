@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-export function useActiveSection(
-  sectionIds: string[], 
-  onSectionActive: (id: string) => void,
+export function useActiveSection<Id extends string>(
+  sectionIds: readonly Id[],
+  onSectionActive: (id: Id) => void,
   options?: { rootMargin?: string }
 ) {
   useEffect(() => {
@@ -17,7 +17,8 @@ export function useActiveSection(
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          onSectionActive(entry.target.id);
+          // Obserwujemy wyłącznie elementy o id z sectionIds
+          onSectionActive(entry.target.id as Id);
         }
       });
     }, observerOptions);

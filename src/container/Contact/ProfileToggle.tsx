@@ -1,25 +1,17 @@
 "use client";
-import React, { useContext } from "react";
-import { AppContext, Profile } from "@/context/AppContext";
 import { motion } from "framer-motion";
+import { profileTabs } from "@/constants/profiles";
+import { useAppContext } from "@/context/AppContext";
 
 export const ProfileToggle = () => {
-  const context = useContext(AppContext);
-  if (!context) return null;
-
-  const { activeProfile, setActiveProfile } = context;
-
-  const tabs: { id: Profile; label: string }[] = [
-    { id: "backend", label: "Fullstack Developer" },
-    { id: "data_engineer", label: "Data Engineer" },
-  ];
+  const { activeProfile, setActiveProfile } = useAppContext();
 
   return (
     <div
       className="relative flex p-1 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg h-[50px]"
       role="tablist"
     >
-      {tabs.map((tab) => {
+      {profileTabs.map((tab) => {
         const isActive = activeProfile === tab.id;
 
         return (

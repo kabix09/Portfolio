@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { owner } from "@/constants/owner";
 import { AppContextProvider } from "@/context/AppContext";
-import { NextIntlClientProvider } from 'next-intl';
+import { hasLocale, NextIntlClientProvider, type Messages } from "next-intl";
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
+import { routing } from "@/routing";
 
 const inter = Inter({
   subsets: ["latin-ext"],
@@ -13,8 +15,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const firstName = process.env.NEXT_PUBLIC_FIRSTNAME;
-const surName = process.env.NEXT_PUBLIC_SURNAME;
+const { firstName, surName } = owner;
 
 export const metadata: Metadata = {
   title: `${firstName} ${surName} - Portfolio`,
@@ -25,22 +26,22 @@ export const metadata: Metadata = {
 };
 
 // Definiujemy typ dla params jako Promise
-type Props = {
-  children: React.ReactNode;
+interface RootLayoutProps {
+  children: ReactNode;
   params: Promise<{ locale: string }>;
-};
+}
 
-export default async function RootLayout({ children, params }: Props) {
+export default async function RootLayout({ children, params }: RootLayoutProps) {
   const { locale } = await params;
 
-  if (!['en', 'pl'].includes(locale)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
-  let messages;
+  let messages: Messages;
   try {
     messages = await getMessages();
-  } catch (error) {
+  } catch {
     notFound();
   }
 

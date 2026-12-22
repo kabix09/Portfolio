@@ -1,22 +1,8 @@
 "use client";
-import React, { useState, useEffect, useContext } from "react";
-import { AppContext } from "@/context/AppContext";
-import { NavLink } from "@/types";
-import { AiOutlineHome, AiOutlineMessage } from "react-icons/ai";
-import { RxPerson } from "react-icons/rx";
-import { IoBriefcaseOutline, IoSchoolOutline } from "react-icons/io5";
-
-const links: NavLink[] = [
-  { id: 0, label: "home", icon: AiOutlineHome },
-  { id: 1, label: "about", icon: RxPerson },
-  { id: 2, label: "education", icon: IoSchoolOutline },
-  { id: 4, label: "work", icon: IoBriefcaseOutline },
-  { id: 5, label: "contact", icon: AiOutlineMessage },
-];
+import { useEffect, useState } from "react";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const context = useContext(AppContext);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,9 +11,6 @@ export const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  if (!context) return null;
-  const { theme, activeSection } = context;
 
   return (
     <nav className={`

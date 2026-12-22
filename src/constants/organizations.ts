@@ -1,4 +1,6 @@
-export const organizations = [
+import type { Organization } from "@/types";
+
+export const organizations: readonly Organization[] = [
   {
     name: "AKAI",
     logo: "https://wosp.put.poznan.pl/guinness/wp-content/uploads/2022/01/AKAI-LOGO.png",
