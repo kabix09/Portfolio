@@ -64,11 +64,11 @@ export const LanguageSwitcher = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-full left-0 z-10 flex flex-col gap-[10px] pb-[10px]"
+            className="absolute bottom-full left-0 z-10 w-full flex flex-col items-center gap-[10px] pb-[10px]"
           >
             {otherLocales.map((item) => (
               <li key={item}>
-                <LanguageButton language={item} onClick={() => changeLanguage(item)} />
+                <LanguageButton language={item} size="small" onClick={() => changeLanguage(item)} />
               </li>
             ))}
           </motion.ul>

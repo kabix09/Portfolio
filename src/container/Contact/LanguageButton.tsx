@@ -3,18 +3,24 @@ import Image from "next/image";
 import { languages } from "@/constants/languages";
 import type { Locale } from "@/routing";
 
+const SIZES = {
+  default: "w-[50px] h-[50px]",
+  small: "w-[35px] h-[35px]", // 70% domyślnego
+};
+
 interface LanguageButtonProps extends ComponentProps<"button"> {
   language: Locale;
+  size?: keyof typeof SIZES;
 }
 
 /** Okrągły przycisk z flagą języka */
-export const LanguageButton = ({ language, ...buttonProps }: LanguageButtonProps) => {
+export const LanguageButton = ({ language, size = "default", ...buttonProps }: LanguageButtonProps) => {
   const { label, flagSrc } = languages[language];
 
   return (
     <button
       type="button"
-      className="group relative w-[50px] h-[50px] rounded-full border-2 border-accent overflow-hidden flex items-center justify-center transition-all duration-300 active:scale-90 shadow-md cursor-pointer"
+      className={`group relative ${SIZES[size]} rounded-full border-2 border-accent overflow-hidden flex items-center justify-center transition-all duration-300 active:scale-90 shadow-md cursor-pointer`}
       title={label}
       {...buttonProps}
     >
