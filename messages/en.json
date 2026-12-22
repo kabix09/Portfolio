@@ -11,17 +11,17 @@
   "sections": {
     "home": {
       "backend": {
-        "role": "Backend Developer",
+        "role": "Fullstack Developer",
         "header": {
           "p1": "Hello there, my name is",
-          "p2": "I am a backend developer with over 3 years of commercial experience in building scalable and flexible systems. I specialize in designing modular solutions and integrating external processes and services, ensuring application stability and performance."
+          "p2": "I am a Backend-first Fullstack Developer with 4 years of commercial experience in building scalable and flexible systems. I specialize in designing modular solutions and integrating external processes and services, ensuring application stability and performance."
         }
       },
-      "data_analyst": {
-        "role": "Junior Data Analyst",
+      "data_engineer": {
+        "role": "Junior Data Engineer",
         "header": {
           "p1": "Hello there, my name is",
-          "p2": "Passionate about extracting actionable insights from data and supporting data-driven decisions while developing skills in data analysis."
+          "p2": "Passionate about extracting actionable insights from data and supporting data-driven decisions while developing skills in data engineering."
         }
       },
       "links": {
@@ -98,10 +98,29 @@
         "usedTech": "Few technologies I’ve been working with:"
       },
       "noExperienceYet": "I don't have professional experience in this role yet.",
+      "pmi": {
+        "position": "Full Stack Developer",
+        "from": "June 2026",
+        "to": "Present",
+        "duties": {
+          "duty1": "Developing a content management platform that supports authors in creating articles and managing their progression through the publication process.",
+          "duty2": "Gathering business requirements, designing the article versioning system, and defining the content workflow process, including review, approval, and publication stages."
+        }
+      },
+      "ideo": {
+        "position": "Mid Backend Developer",
+        "from": "March 2026",
+        "to": "July 2026",
+        "duties": {
+          "duty1": "Working with the Shopify platform — building a custom extension/application.",
+          "duty2": "Integrating the e-commerce system with logistics providers (DHL).",
+          "duty3": "Working with an internal CMS/ERP system."
+        }
+      },
       "x-one": {
         "position": "Mid Backend Developer",
         "from": "June 2025",
-        "to": "Now",
+        "to": "January 2026",
         "duties": {
           "duty1": "Designing and implementing modules for AI assistant administrative panels.",  
           "duty2": "Integrating applications with headless services.",
@@ -133,11 +152,64 @@
           "duty3": "Functionality testing, bug fixing, and reports generating.",
           "duty4": "Participation in the Employee Reporting System project using Vue 3 + TypeScript, including creating new views and writing analytical queries using SQL."
         }
+      },
+      "europegaz": {
+        "position": "Collaborative project between Poznan University of Economics and Business and",
+        "from": "Sep 2025",
+        "to": "Dec 2025",
+        "duties": {
+          "duty1": "Developing a model to minimize empty haulage distance using linear programming.",
+          "duty2": "Building a database of cities and distances through integration with an external API.",
+          "duty3": "Executing the ETL process, including cleansing and transforming transport data using Pandas and NumPy libraries.",
+          "duty4": "Integrating and performance testing mathematical solvers (CBC, GLPK, CPLEX)."
+        }
+      },
+      "erste-internship": {
+        "position": "Data Engineer Intern - StażTECH",
+        "from": "Jul 2026",
+        "to": "Dec 2025",
+        "duties": {
+          "duty1": "Mathematical and statistical internship in the Data Strategy division, Data Processing Technology Department."
+        }
+      },
+      "erste-mid": {
+        "position": "Data Engineer",
+        "from": "Jan 2027",
+        "to": "Present",
+        "duties": {
+          "duty1": "Full-stack focused middle data engeenier."
+        }
       }
     },
     "projects": {
       "headers": {
         "projects": "Projects I've Participated In"
+      },
+      "code_for_poznan": {
+        "title": "Brochure Website - Code for Poznań",
+        "description": "A website for an NGO initiative, developed as part of a rebranding process. The project involved a case study to define goals, values, KPIs, and the visual direction (color palette, content layout, and structure). The final site reflects the community's values and its mission.",
+        "tech": {
+          "vue": "Vue.js",
+          "tailwind": "Tailwind CSS"
+        }
+      },
+      "pmi": {
+        "title": "Article Management System – PMI",
+        "description": "A content management platform that supports authors in creating articles and managing their progression through the publication process. The system streamlines content versioning, article review and approval workflows, and publication progress tracking.",
+        "Responsibilities": [
+          "Gathering and analyzing business requirements.",
+          "Designing the article versioning system to support content revisions and change tracking.",
+          "Designing and defining the article workflow process, including review, approval, and publication stages.",
+          "Collaborating with stakeholders to align the platform with editorial and publishing requirements."
+        ],
+        "tech": {
+          "laravel": "Laravel",
+          "php": "PHP",
+          "api": "REST API",
+          "postgres": "PostgreSQL",
+          "docker": "Docker",
+          "react": "React"
+        }
       },
       "pyrkon": {
         "title": "RPG Registration System – Pyrkon",
@@ -222,6 +294,37 @@
           "sqlserver": "SQL Server",
           "mdx": "MDX"
         }
+      },
+      "coffee_dashboard": {
+        "title": "Coffee Trade Analysis Dashboard",
+        "description": "An interactive Power BI dashboard analyzing coffee import & export trends based on ICO data. The project includes visualizations, DAX measures, and data segmentation, allowing exploration of import and export changes by geographic division and consumer behavior.",
+        "tech": {
+          "powerbi": "Power BI",
+          "dax": "DAX",
+          "dataVisualization": "Data Visualization"
+        }
+      },
+      "symulator_rankingu_publikacji": {
+        "title": "Master's Thesis - Scientific Publication Ranking Simulator",
+        "description": "A project developed as part of a Master's thesis at Poznan University of Technology, featuring an experimental system that simulates a scientific search engine to analyze the impact of ranking algorithms on publication visibility.\n\nThe project involved:\n• Applying logarithmic data transformation to reduce the impact of extreme values, enabling accurate analysis of citation distributions.\n• Implementing semantic search (vector database & NLP embeddings) to evaluate the similarity between queries and documents.\n• Optimizing experiment performance.\n• Conducting statistical analysis (power law, Kolmogorov–Smirnov tests) and comparing simulation results with real-world data (DBLP).",
+        "tech": {
+          "python": "Python",
+          "pandas": "Pandas",
+          "numpy": "NumPy",
+          "nlp": "NLP (Embeddings)",
+          "vectorDb": "Vector Database",
+          "statystyka": "Statistical Analysis"
+        }
+      }
+    },
+    "small_projects": {
+      "headers": {
+        "small_projects": "My Projects"
+      }
+    },
+    "organizations": {
+      "headers": {
+        "organizations": "Organizations & Member Associations"
       }
     },
     "contact": {
@@ -230,7 +333,7 @@
       "resume": "download resume",
       "polish": "polish",
       "english": "english",
-      "copyrights": "© 2025 Jakub Fiturski. All Rights Reserved"
+      "copyrights": "All Rights Reserved"
     }
   }
 }

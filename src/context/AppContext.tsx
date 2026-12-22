@@ -4,7 +4,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export type Theme = "light" | "dark";
 export type ColorAccent = "orange" | "yellow" | "blue" | "red" | "purple" | "green" | "pink";
-export type Profile = "backend" | "data_analyst";
+export type Profile = "backend" | "data_engineer";
 
 interface AppContextInterface {
   theme: Theme;
@@ -32,7 +32,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const [showAsideContact, setShowAsideContact] = useState<boolean>(true);
 
   // --- LOGIKA PROFILU ZSYNCHRONIZOWANA Z URL ---
-  // Odczytujemy profil z URL (?profile=data_analyst) lub ustawiamy domyślny
+  // Odczytujemy profil z URL (?profile=data_engineer) lub ustawiamy domyślny
   const activeProfile = (searchParams.get("profile") as Profile) || "backend";
 
   const setActiveProfile = (profile: Profile) => {
@@ -53,12 +53,20 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   }, [theme, selectedColor]);
 
   useEffect(() => {
-    const handleResize = () => {
-      setShowAsideContact(window.innerWidth >= 1200);
+    // 'xl' breakpoint w Tailwind CSS to 1280px, więc ustawiamy media query na min-width: 1280px
+    const mediaQuery = window.matchMedia("(min-width: 1280px)");
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setShowAsideContact(e.matches);
     };
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
+
+    // check beginning state
+    setShowAsideContact(mediaQuery.matches);
+
+    // add listener for changes
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   return (

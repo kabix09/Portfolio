@@ -12,7 +12,9 @@ import { About } from "@/container/About/About";
 import { Contact } from "@/container/Contact/Contact";
 import { Education } from "@/container/Education/Education";
 import { Projects } from "@/container/Projects/Projects";
+import { SmallProjects } from "@/container/Projects/SmallProjects";
 import Organizations from "@/components/Organizations/Organizations";
+import { getProfileConfiguration } from "@/constants/projects";
 
 export default function Home() {
   const context = useContext(AppContext);
@@ -21,6 +23,8 @@ export default function Home() {
   if (!context) return null;
 
   const { showAsideContact } = context;
+  const activeProfile = context.activeProfile || "backend";
+  const config = getProfileConfiguration(activeProfile);
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden">
@@ -32,10 +36,10 @@ export default function Home() {
       
       {/* Warunkowe wyświetlanie bocznego panelu kontaktu i pionowego menu */}
       {showAsideContact && (
-        <>
+        <div className="font-size-[1.8rem]">
           <VerticalNavbar />
           <Contact type="aside" />
-        </>
+        </div>
       )}
 
       <div className="
@@ -43,7 +47,7 @@ export default function Home() {
         px-[2rem] pb-[2rem] 
         min-[500px]:px-[3rem] min-[500px]:pb-[3rem] 
         md:px-[5rem] md:pb-[5rem] 
-        xl:ml-[52rem] xl:mr-[5rem] xl:max-w-[95rem] xl:p-0
+        xl:ml-[50rem] xl:mr-[5rem] xl:max-w-[100rem] xl:p-0
         2xl:ml-[60rem] 2xl:mr-[8rem]
         transition-all duration-300
       ">
@@ -51,7 +55,7 @@ export default function Home() {
           <Header />
         </section>
         
-        <section id="about" className="min-h-screen flex items-center justify-center py-[5rem]">
+        <section id="about" className="min-h-screen flex flex-col items-center justify-center py-[5rem]">
           <About />
         </section>
       
@@ -63,9 +67,23 @@ export default function Home() {
           <Experience />
         </section>
 
-        <section id="projects" className="min-h-screen flex items-center justify-center py-[2rem]">
-          <Projects />
-        </section>
+        {config.showProjects && (
+          <section
+            id="projects"
+            className="min-h-screen flex items-center justify-center py-[2rem]"
+          >
+            <Projects />
+          </section>
+        )}
+
+        {config.showSmallProjects && (
+          <section
+            id="small_projects"
+            className="min-h-screen flex items-center justify-center py-[2rem]"
+          >
+            <SmallProjects />
+          </section>
+        )}
 
         <Organizations />
       </div>

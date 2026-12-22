@@ -10,13 +10,13 @@ export const ProfileToggle = () => {
   const { activeProfile, setActiveProfile } = context;
 
   const tabs: { id: Profile; label: string }[] = [
-    { id: "backend", label: "Backend Developer" },
-    { id: "data_analyst", label: "Data Analyst" },
+    { id: "backend", label: "Fullstack Developer" },
+    { id: "data_engineer", label: "Data Engineer" },
   ];
 
   return (
     <div
-      className="relative flex p-1 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg w-full"
+      className="relative flex p-1 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-lg h-[50px]"
       role="tablist"
     >
       {tabs.map((tab) => {
@@ -29,7 +29,7 @@ export const ProfileToggle = () => {
             aria-selected={isActive}
             onClick={() => setActiveProfile(tab.id)}
             className={`
-              relative flex-1 py-1 text-[1.1rem] font-medium rounded-full transition-all duration-500
+              relative flex-1 py-1 px-3 text-[1.2rem] font-medium rounded-full transition-all duration-500
               ${isActive ? "text-white" : "text-gray-400 hover:text-gray-200"}
               outline-none select-none
             `}

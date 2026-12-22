@@ -51,6 +51,11 @@ export const Contact = ({ type }: ContactProps) => {
 
   const baseKey = `sections.home.${activeProfile}`;
 
+  const startYear = 2025;
+  const currentYear = new Date().getFullYear();
+  const yearRange =
+    currentYear > startYear ? `${startYear}–${currentYear}` : `${startYear}`;
+
   return (
     <motion.div
       id="contact"
@@ -60,17 +65,17 @@ export const Contact = ({ type }: ContactProps) => {
       className={`
         flex flex-col items-start justify-between gap-[30px] rounded-[50px] transition-all duration-300
         ${type === "aside" 
-          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[406px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl" 
+          ? "fixed left-[40px] top-[var(--top-padding)] h-[85%] w-[458px] z-[1] p-[30px_55px_30px_35px] bg-primary-lighter shadow-xl" 
           : "relative w-full p-[30px_0] mt-[30px] border-none"}
         min-h-[365px]
       `}
     >
       {type === "aside" ? (
-        <motion.div variants={container} className="flex flex-col gap-[5px] text-[2rem]">
+        <motion.div variants={container} className="flex flex-col gap-[5px] text-[2.2rem]">
           <motion.h2 variants={child} className="font-bold text-font-main">
             {firstName} {surName}
           </motion.h2>
-          <motion.p variants={child} className="text-[1.6rem] text-accent font-medium">
+          <motion.p variants={child} className="text-[1.8rem] text-accent font-medium">
             {t(`${baseKey}.role`)}
           </motion.p>
         </motion.div>
@@ -93,7 +98,7 @@ export const Contact = ({ type }: ContactProps) => {
       </div>
 
       <motion.div variants={container} className="self-stretch flex flex-col gap-[25px]">
-        <motion.div variants={child} className="flex flex-row items-center justify-center text-[1.7rem] leading-[1.5] text-font-main">
+        <motion.div variants={child} className="flex flex-row items-center justify-center text-[1.9rem] leading-[1.5] text-font-main">
           <p>
             {t(`sections.contact.location`)}: Poznań,{" "}
             <span className="text-accent font-semibold">{t(`sections.contact.relocation`)}</span>
@@ -111,7 +116,13 @@ export const Contact = ({ type }: ContactProps) => {
               href={social.url}
               target="_blank"
               rel="noreferrer"
-              className="w-[45px] h-[45px] text-[var(--font-third)] text-[2.2rem] border border-[var(--font-third)] rounded-full flex items-center justify-center transition-all duration-300 hover:border-accent hover:text-accent hover:scale-110"
+              className="
+                w-[50px] h-[50px] text-[var(--font-third)] text-[2.4rem] 
+                border border-[var(--font-third)] 
+                rounded-full 
+                flex items-center justify-center 
+                transition-all duration-300 
+                hover:border-accent hover:text-accent hover:scale-110"
             >
               <social.icon />
             </a>
@@ -134,8 +145,8 @@ export const Contact = ({ type }: ContactProps) => {
         </div>
       </motion.div>
 
-      <footer className="self-center text-[var(--font-third)] text-[1.2rem] opacity-70">
-        {t(`sections.contact.copyrights`)}
+      <footer className="self-center text-[var(--font-third)] text-[1.4rem] opacity-70">
+        © {yearRange} {firstName} {surName}. {t(`sections.contact.copyrights`)}
       </footer>
     </motion.div>
   );

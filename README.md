@@ -2,7 +2,7 @@
 
 **Dynamic Portfolio with Profile Switching System (Backend & Data Science)**
 
-A high-performance, responsive portfolio built with **Next.js**, designed to showcase a dual-career path. The application allows visitors to switch the entire site's context between **Backend Developer** and **Data Analyst** profiles with a single toggle.
+A high-performance, responsive portfolio built with **Next.js**, designed to showcase a dual-career path. The application allows visitors to switch the entire site's context between **Fullstack Developer** and **Data Engineer** profiles with a single toggle.
 
 > One codebase, two professional identities. Featuring fluid transitions, full internationalization (i18n), and data-driven content management.
 
